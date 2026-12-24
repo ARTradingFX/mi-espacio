@@ -1,13 +1,13 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>AR Trading — Mi Espacio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>Mi Espacio</title>
+<meta name="apple-mobile-web-app-title" content="Mi Espacio">
+<meta name="application-name" content="Mi Espacio">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#110f0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<!-- Firebase SDK (compat) -->
-<script src="https://cdn.jsdelivr.net/npm/firebase@10.7.1/firebase-app-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@10.7.1/firebase-auth-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@10.7.1/firebase-firestore-compat.js"></script>
 
 <style>
 /* ── AR FINANZAS DESIGN SYSTEM ─────────────────────────── */
@@ -449,9 +449,9 @@ canvas { max-width:100%; }
 
 
 /* ── LANZADOR: elegir Mi Día o Finanzas ─────────────────── */
-.nav-sec{display:contents}
-body[data-space="dia"] .nav-sec[data-sp="fin"],body[data-space="fin"] .nav-sec[data-sp="dia"]{display:none}
-.sp-switch{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px}
+.nav-sec{display:none}
+body[data-space="dia"] .nav-sec[data-sp="dia"],body[data-space="fin"] .nav-sec[data-sp="fin"],body[data-space="tr"] .nav-sec[data-sp="tr"]{display:contents}
+.sp-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px}
 .sp-btn{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;transition:background .15s,color .15s}
 .sp-btn:hover{color:var(--fg)}
 .sp-btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:1px}
@@ -459,6 +459,22 @@ body[data-space="dia"] .sp-btn[data-to="dia"],body[data-space="fin"] .sp-btn[dat
 .logo-copy{display:block;margin:0 auto;height:auto;border-radius:10px;filter:drop-shadow(0 0 24px rgba(214,170,74,.22))}
 .login-logo{width:min(240px,70vw);margin-bottom:18px}
 @media (max-width:720px){.sp-switch{flex:0 0 auto;margin:0 8px 0 0;align-self:center}.sp-btn{padding:6px 10px}}
+/* ── DICTADO POR VOZ ─────────────────────────────────────── */
+#micBtn{position:fixed;z-index:9500;right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;border:1px solid var(--gold);background:var(--panel-2);color:var(--gold-2);font:600 13px var(--body);cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45);max-width:min(70vw,420px)}
+#micBtn .mic-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none}
+#micBtn .mic-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#micBtn.on{border-color:var(--down);color:var(--fg);background:#2a1712}
+#micBtn.on .mic-dot{background:var(--down);animation:pulse 1s infinite}
+#micBtn:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+
+/* ── CONEXIÓN ────────────────────────────────────────────── */
+.connect-form{display:flex;flex-direction:column;gap:6px;text-align:left}
+.connect-lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-top:6px}
+.connect-form .btn-primary{margin-top:12px;padding:12px}
+.connect-skip{all:unset;cursor:pointer;margin-top:14px;font-size:12px;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+.connect-skip:hover{color:var(--muted)}
+.connect-skip:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+
 /* ── UNIFICADO: Mi Día + AR Finanzas ───────────────────── */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .right-col{position:relative;min-width:0;min-height:100vh;display:flex;flex-direction:column}
@@ -611,10 +627,135 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   #scrFinanzas .budrow .s{grid-column:1/-1;grid-row:3}
   #scrFinanzas .form .two{grid-template-columns:1fr}
 }
+
+/* ── MÓDULO 2027 ─────────────────────────────────────────── */
+.task-item.skipped{opacity:.45}
+.task-item.skipped .task-name{text-decoration:line-through}
+.task-flag{font-size:10px;color:var(--gold-2);border:1px solid var(--line-2);border-radius:99px;padding:0 7px;margin-left:6px;white-space:nowrap}
+.task-acts{display:flex;gap:2px;margin-left:auto;flex:none;align-items:center}
+.task-acts button{all:unset;cursor:pointer;padding:5px 6px;border-radius:6px;font-size:14px;line-height:1;opacity:.65}
+.task-acts button:hover,.task-acts button:focus-visible{opacity:1;background:var(--panel-2)}
+#dayActs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-8px 0 16px}
+.chip-btn{all:unset;cursor:pointer;font:600 12px var(--body);color:var(--muted);border:1px solid var(--line-2);border-radius:99px;padding:5px 11px}
+.chip-btn:hover{border-color:var(--gold);color:var(--gold-2)}
+.chip-btn.on{background:rgba(214,170,74,.14);border-color:var(--gold);color:var(--gold-2)}
+.note27{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--gold-2);background:rgba(214,170,74,.08);border:1px solid rgba(214,170,74,.3);border-radius:10px;padding:5px 10px}
+
+.m27-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px;min-width:0}
+.m27-eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px}
+.m27-sub{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.6}
+.m27-note{font-size:12px;color:var(--dim);margin-top:12px;line-height:1.6}
+.m27-note a,.m27-steps a{color:var(--gold-2)}
+.m27-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.m27-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.m27-grid4 label,.m27-l{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.m27-grid4 .inp{margin-top:6px;text-transform:none;letter-spacing:0;font-weight:400}
+.m27-l{margin-top:10px}
+.m27-l textarea{margin-top:6px;text-transform:none;letter-spacing:0;font-weight:400}
+.m27-kpi{background:var(--bg-2);border:1px solid var(--line);border-radius:9px;padding:12px}
+.m27-kpi .l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.m27-kpi .v{font-size:20px;font-weight:600;margin:4px 0 2px;color:var(--fg)}
+.m27-kpi .s{font-size:11.5px;color:var(--dim);margin-top:4px}
+.m27-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.m27-form .inp{flex:1;min-width:130px}
+.m27-steps{margin:0 0 12px 18px;font-size:13px;color:var(--muted);line-height:1.8}
+.m27-tw{overflow-x:auto}
+.m27-table{width:100%;border-collapse:collapse;font-size:13px}
+.m27-table th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+.m27-table td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.m27-table tr.cur td{background:rgba(214,170,74,.07)}
+.m27-table .dim{color:var(--dim)}
+.chips27{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip27{font-size:12px;border-radius:99px;padding:3px 10px;border:1px solid var(--line-2);color:var(--muted)}
+.chip27.ok{color:var(--up);border-color:rgba(79,209,127,.4)}
+.chip27.warn{color:var(--gold-2);border-color:rgba(214,170,74,.45)}
+.chip27.bad{color:var(--down);border-color:rgba(226,105,79,.45)}
+.bt-clock{font-size:44px;font-weight:600;color:var(--gold-2);letter-spacing:.04em;margin:2px 0 10px}
+.bt-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.bt-btn{width:auto;padding:11px 22px}
+.bt-pend{margin-top:12px;padding:12px;border:1px dashed var(--line-2);border-radius:9px}
+.bt-det{margin-top:14px;font-size:13px;color:var(--muted)}
+.bt-det summary{cursor:pointer;color:var(--gold-2);margin-bottom:8px}
+.bt-list{margin-top:12px}
+.bt-it{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.bt-it .bt-n{flex:1;min-width:0;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt-x{all:unset;cursor:pointer;color:var(--dim);font-size:16px;padding:0 6px;line-height:1}
+.bt-x:hover{color:var(--down)}
+.lk27-row{display:flex;gap:10px;flex-wrap:wrap}
+.lk27{display:flex;align-items:center;gap:2px;border:1px solid var(--line-2);border-radius:9px;background:var(--bg-2)}
+.lk27-a{all:unset;cursor:pointer;color:var(--gold-2);font-size:13px;font-weight:600;padding:9px 12px;text-decoration:none}
+.lk27-a:hover{text-decoration:underline}
+.lk27-e{all:unset;cursor:pointer;color:var(--dim);padding:9px 10px;font-size:13px}
+.lk27-e:hover{color:var(--gold-2)}
+@media (max-width:620px){.m27-grid4{grid-template-columns:1fr 1fr}.bt-clock{font-size:36px}}
+body[data-space="tr"] .sp-btn[data-to="tr"]{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--gold-ink)}
+#scr-rutina{padding-bottom:20px}
+#scrFinanzas .rbar{display:grid;grid-template-columns:42px minmax(0,1fr) 84px;gap:10px;align-items:center;margin:6px 0}
+#scrFinanzas .rbar .mm{color:var(--muted);font-size:12px;text-transform:capitalize}
+#scrFinanzas .rbar .rtr{display:flex;flex-direction:column;gap:3px}
+#scrFinanzas .rbar .rtr i{display:block;height:7px;border-radius:4px}
+#scrFinanzas .rbar .rtr i.g{background:var(--down)}
+#scrFinanzas .rbar .rtr i.p{background:var(--up)}
+#scrFinanzas .rbar .rv{text-align:right;font-size:12.5px}
+#scrFinanzas .dots{display:flex;gap:8px;margin-top:6px}
+#scrFinanzas .dots .dot{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line-2)}
+#scrFinanzas .dots .dot.on{background:var(--gold);border-color:var(--gold)}
+#scrFinanzas .chk{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px;margin-top:8px;flex-wrap:wrap}
+
+.sp-switch{gap:2px}
+.sp-switch .sp-btn{padding:8px 2px;font-size:11px;gap:3px;min-width:0}
+.bt-clock.idle{color:var(--dim)}
+
+/* ── BARRA DE ESPACIOS ───────────────────────────────────── */
+.app{grid-template-rows:auto 1fr}
+.spacebar{grid-column:1/-1;position:sticky;top:0;z-index:60;background:var(--bg-2);border-bottom:1px solid var(--line-2)}
+.sb-in{display:flex;align-items:center;gap:20px;padding:0 20px;height:60px}
+.sb-logo{width:46px!important;height:auto;border-radius:6px;flex:none;filter:none!important;margin:0!important}
+.sb-tabs{display:flex;gap:6px}
+.spacebar .sp-btn{padding:10px 20px;font-size:14px;border-radius:10px;gap:8px;border:1px solid transparent;white-space:nowrap}
+.spacebar .sp-btn .ic{font-size:18px;line-height:1}
+.spacebar .sp-btn:hover{background:rgba(214,170,74,.08);color:var(--fg)}
+body[data-space="dia"] .spacebar .sp-btn[data-to="dia"],body[data-space="fin"] .spacebar .sp-btn[data-to="fin"],body[data-space="tr"] .spacebar .sp-btn[data-to="tr"]{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--gold-ink)}
+.sb-motto{margin-left:auto;font-family:var(--display);letter-spacing:.32em;font-size:10.5px;color:var(--gold)}
+.side{top:60px;height:calc(100vh - 60px)}
+.right-col{min-height:calc(100vh - 60px)}
+@media (max-width:720px){
+  .spacebar{position:fixed;left:0;right:0;bottom:0;top:auto;border-bottom:none;border-top:1px solid var(--line-2);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .sb-in{height:auto;padding:6px 8px;gap:0}
+  .sb-logo,.sb-motto{display:none}
+  .sb-tabs{width:100%;gap:4px}
+  .spacebar .sp-btn{flex:1;flex-direction:column;gap:2px;padding:7px 4px;font-size:11.5px}
+  .spacebar .sp-btn .ic{font-size:20px}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  .side{top:auto;height:auto}
+  .right-col{min-height:calc(100vh - 140px)}
+  .toast{bottom:88px!important}
+}
+/* ── MICRÓFONO DENTRO DE CADA CAMPO ───────────────────────── */
+.mic-wrap{position:relative}
+.mic-wrap>textarea,.mic-wrap>input{padding-right:46px!important}
+.mic-in{all:unset;box-sizing:border-box;position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);background:var(--panel-2);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;opacity:.85}
+.mic-wrap>input+.mic-in{top:50%;transform:translateY(-50%)}
+.mic-in:hover,.mic-in:focus-visible{border-color:var(--gold);opacity:1}
+.mic-in.on{border-color:var(--down);background:#2a1712;animation:pulse 1s infinite}
+.rf-d{font-size:13px;color:var(--muted);line-height:1.6;padding:8px 0;border-top:1px solid var(--line)}
+.rf-d b{color:var(--fg)}
+.rf-d span{color:var(--gold-2)}
+
+@media (max-width:720px){.nav-item{min-width:54px!important;padding:6px 5px!important;font-size:9.5px!important}}
 </style>
 
 <!-- ═══════════ APP SHELL ══════════════════════════════════ -->
 <div class="app" style="display:none">
+  <div class="spacebar" role="navigation" aria-label="Espacios"><div class="sb-in">
+    <img class="logo-copy sb-logo" alt="AR">
+    <div class="sb-tabs" role="group">
+      <button class="sp-btn" data-to="dia" onclick="openSpace('dia')"><span class="ic">📅</span><span>Mi Día</span></button>
+      <button class="sp-btn" data-to="fin" onclick="openSpace('fin')"><span class="ic">💶</span><span>Finanzas</span></button>
+      <button class="sp-btn" data-to="tr" onclick="openSpace('tr')"><span class="ic">📈</span><span>Trading</span></button>
+    </div>
+    <div class="sb-motto">ACTA NON VERBA</div>
+  </div></div>
 
   <!-- SIDEBAR -->
   <aside class="side">
@@ -642,15 +783,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
 
     <nav class="nav-group">
-      <div class="sp-switch" role="group" aria-label="App">
-        <button class="sp-btn" data-to="dia" onclick="openSpace('dia')"><span>📅</span> Mi Día</button>
-        <button class="sp-btn" data-to="fin" onclick="openSpace('fin')"><span>💶</span> Finanzas</button>
-      </div>
       <div class="nav-sec" data-sp="dia">
       <div class="nav-label">MI DÍA</div>
       <button class="nav-item active" onclick="switchScreen('hoy',this)"><span class="nav-icon">📅</span> Hoy</button>
       <button class="nav-item" onclick="switchScreen('semana',this)"><span class="nav-icon">🗓</span> Semana</button>
-      <button class="nav-item" onclick="switchScreen('trading',this)"><span class="nav-icon">📈</span> Trading</button>
       <button class="nav-item" onclick="switchScreen('kpis',this)"><span class="nav-icon">⚡</span> KPIs</button>
       </div>
       <div class="nav-sec" data-sp="fin">
@@ -662,8 +798,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <button class="nav-item" data-fin="fondo" onclick="switchToFinanzas('fondo',this)"><span class="nav-icon">🛡</span> Fondo</button>
       <button class="nav-item" data-fin="patr" onclick="switchToFinanzas('patr',this)"><span class="nav-icon">🏛</span> Patrimonio</button>
       <button class="nav-item" data-fin="ic" onclick="switchToFinanzas('ic',this)"><span class="nav-icon">📈</span> Interés compuesto</button>
+      <button class="nav-item" data-fin="retos" onclick="switchToFinanzas('retos',this)"><span class="nav-icon">🎯</span> Challenges</button>
+      <button class="nav-item" data-fin="trans" onclick="switchToFinanzas('trans',this)"><span class="nav-icon">🧭</span> Plan de transición</button>
       <button class="nav-item" data-fin="plan" onclick="switchToFinanzas('plan',this)"><span class="nav-icon">📝</span> Plan</button>
       <button class="nav-item" data-fin="ajustes" onclick="switchToFinanzas('ajustes',this)"><span class="nav-icon">⚙️</span> Ajustes fin.</button>
+      </div>
+      <div class="nav-sec" data-sp="tr">
+      <div class="nav-label">TRADING</div>
+      <button class="nav-item" onclick="switchScreen('trading',this)"><span class="nav-icon">⏱</span> Backtesting y cierre</button>
+      <button class="nav-item" onclick="switchScreen('objetivos',this)"><span class="nav-icon">🎯</span> Objetivos 2027</button>
+      <div class="nav-label" style="margin-top:8px">AJUSTES</div>
+      <button class="nav-item" onclick="openConfig()"><span class="nav-icon">⚙️</span> Configuración</button>
       </div>
       <div class="nav-sec" data-sp="dia">
       <div class="nav-label" style="margin-top:8px">AJUSTES</div>
@@ -694,6 +839,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
       <!-- Day selector -->
       <div class="day-bar" id="dayBar"></div>
+      <div id="dayActs"></div>
 
       <!-- Mini KPIs -->
       <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap">
@@ -703,7 +849,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <div class="progress-bar-wrap"><div class="progress-bar" id="kpiBar" style="width:0%"></div></div>
         </div>
         <div class="card" style="flex:1;min-width:130px;padding:14px">
-          <div class="kpi-label">Trading hoy</div>
+          <div class="kpi-label">Backtesting hoy</div>
           <div class="kpi-val journal-result" id="kpiTrading">—</div>
         </div>
         <div class="card" style="flex:1;min-width:130px;padding:14px">
@@ -802,6 +948,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           </div>
         </div>
 
+        <div style="height:1px;background:var(--line);margin:18px 0"></div>
+        <div style="font-family:var(--display);font-size:14px;font-weight:600;margin-bottom:4px;color:var(--gold)">🪞 Reflexión del día</div>
+        <div style="font-size:12px;color:var(--dim);margin-bottom:14px">Escribe libre y, si quieres, responde a las tres preguntas</div>
+        <div class="diario-field">
+          <textarea class="diario-ta" id="dReflexion" placeholder="Cómo ha ido el día, qué me llevo, qué he notado en mí…" style="min-height:110px"></textarea>
+        </div>
+        <div class="diario-field"><label class="diario-label">¿Qué he aprendido hoy?</label><textarea class="diario-ta compact" id="dRefAprendi" placeholder="Algo concreto"></textarea></div>
+        <div class="diario-field"><label class="diario-label">¿Qué agradezco?</label><textarea class="diario-ta compact" id="dRefAgradezco" placeholder="Tres cosas, pequeñas o grandes"></textarea></div>
+        <div class="diario-field"><label class="diario-label">¿Qué haría distinto?</label><textarea class="diario-ta compact" id="dRefDistinto" placeholder="Y cómo lo haré mañana"></textarea></div>
+        <div style="height:1px;background:var(--line);margin:18px 0"></div>
+
         <div class="diario-field">
           <label class="diario-label">Valoración del día</label>
           <div class="star-row" id="starRow">
@@ -829,76 +986,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
 
     <!-- ═══ SCREEN: TRADING ══════════════════════════════════ -->
-    <div class="screen" id="scr-trading">
-      <div class="page-header">
-        <div>
-          <div class="page-eyebrow">Journal de sesiones</div>
-          <div class="page-title">Trading</div>
-        </div>
-      </div>
+    <div class="screen" id="scr-trading"><div id="trWrap"></div></div>
 
-      <div class="sec-label">Sesión de hoy</div>
-      <div class="card-hero" id="tradingHoy">
-        <div class="diario-field">
-          <label class="diario-label">Resultado de la sesión (R)</label>
-          <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
-            <input class="inp num" type="number" id="tResultado" placeholder="+2.5 o -1.0" step="0.1" style="flex:1">
-            <button class="btn-primary" onclick="guardarResultadoTrading()" style="width:auto;padding:9px 16px">Guardar</button>
-          </div>
-        </div>
-        <div class="diario-field">
-          <label class="diario-label">Estado antes de operar</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="emoAntes">
-            <button class="emo-btn" data-e="calmo">😌 Calmo</button>
-            <button class="emo-btn" data-e="ansioso">😰 Ansioso</button>
-            <button class="emo-btn" data-e="confiado">💪 Confiado</button>
-            <button class="emo-btn" data-e="dudoso">🤔 Dudoso</button>
-            <button class="emo-btn" data-e="cansado">😴 Cansado</button>
-            <button class="emo-btn" data-e="motivado">🔥 Motivado</button>
-          </div>
-        </div>
-        <div class="diario-field">
-          <label class="diario-label">Estado después de operar</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="emoDespues">
-            <button class="emo-btn" data-e="satisfecho">😊 Satisfecho</button>
-            <button class="emo-btn" data-e="frustrado">😤 Frustrado</button>
-            <button class="emo-btn" data-e="neutro">😐 Neutro</button>
-            <button class="emo-btn" data-e="aprendizaje">📚 Aprendizaje</button>
-            <button class="emo-btn" data-e="FOMO">😱 FOMO</button>
-            <button class="emo-btn" data-e="revenge">🎰 Revenge</button>
-          </div>
-        </div>
-        <div style="height:1px;background:var(--line);margin:6px 0 18px"></div>
-
-        <div class="diario-field">
-          <label class="diario-label">¿Respeté mi trading plan?</label>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px" id="tradingPlan">
-            <button class="emo-btn" data-p="si">✅ Sí, al 100%</button>
-            <button class="emo-btn" data-p="parcial">⚠️ Parcialmente</button>
-            <button class="emo-btn" data-p="no">❌ No lo respeté</button>
-          </div>
-        </div>
-
-        <div class="diario-field">
-          <label class="diario-label">¿Qué he hecho bien como trader hoy?</label>
-          <textarea class="diario-ta compact" id="tBien" placeholder="Ej: Esperé pacientemente el setup, respeté el stop loss, no sobreoperable..."></textarea>
-        </div>
-
-        <div class="diario-field">
-          <label class="diario-label">¿Dónde me he saboteado hoy?</label>
-          <textarea class="diario-ta compact" id="tSabotaje" placeholder="Ej: Entré por FOMO, moví el stop, salí antes del TP por miedo..."></textarea>
-        </div>
-
-        <div class="diario-field">
-          <label class="diario-label">¿Qué quiero mejorar mañana? <span style="color:var(--dim);font-size:11px">(una sola cosa)</span></label>
-          <textarea class="diario-ta compact" id="tMejorar" placeholder="Ej: Mañana solo operaré si hay confluencia de al menos 3 factores..."></textarea>
-        </div>
-        <button class="btn-primary" onclick="guardarJournal()">Guardar journal completo</button>
-      </div>
-
-      <div class="sec-label" style="margin-top:24px">Historial de sesiones</div>
-      <div id="journalList"></div>
-    </div>
+    <!-- ═══ SCREEN: OBJETIVOS ════════════════════════════════ -->
+    <div class="screen" id="scr-objetivos"><div id="objWrap"></div></div>
 
     <!-- ═══ SCREEN: KPIs ══════════════════════════════════ -->
     <div class="screen" id="scr-kpis">
@@ -921,7 +1012,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <div class="kpi-sub">completadas</div>
         </div>
         <div class="kpi-tile" style="--tile-accent:var(--gold-2)">
-          <div class="kpi-label">P&amp;L mensual</div>
+          <div class="kpi-label">Backtesting</div>
           <div class="kpi-val journal-result" id="kPnl">—</div>
           <div class="kpi-sub" id="kPnlSub"></div>
         </div>
@@ -948,7 +1039,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
 
       <div class="chart-wrap">
-        <div class="chart-title">P&amp;L por sesión — mes actual</div>
+        <div class="chart-title">Backtesting por semana — últimas 8 semanas (horas)</div>
         <div class="chart-canvas-wrap"><canvas id="chartPnl" height="180"></canvas></div>
       </div>
 
@@ -963,6 +1054,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
     </div>
 
+    <!-- ═══ SCREEN: RUTINA ═══════════════════════════════════ -->
+    <div class="screen" id="scr-rutina">
+      <div class="page-header">
+        <div>
+          <div class="page-eyebrow">Editor de rutina semanal</div>
+          <div class="page-title">Mi Rutina</div>
+        </div>
+      </div>
+    
+      <div style="background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:20px;font-size:13px;color:var(--dim);line-height:1.7">
+        💡 Aquí defines las tareas fijas de cada día de la semana. Los cambios se aplican a días futuros (los que ya están cargados no cambian). Edita el nombre y la hora, o añade y elimina tareas.
+      </div>
+    
+      <div id="rutinaEditor"></div>
+    </div>
+    
+    
   </main>
 
   <div class="screen" id="scrFinanzas">
@@ -995,43 +1103,46 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="modal-title">Configuración</div>
     <div class="config-row">
       <div>
-        <div class="config-label">URL Apps Script</div>
-        <div class="config-sub">Endpoint /exec de tu Google Apps Script</div>
+        <div class="config-label">Google Sheets</div>
+        <div class="config-sub" id="cfgStatus">Sin conectar</div>
       </div>
     </div>
-    <input class="inp" type="url" id="cfgUrl" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:14px">
+    <label class="connect-lbl" for="cfgUrl">URL del Apps Script (/exec)</label>
+    <input class="inp" type="url" id="cfgUrl" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:10px">
+    <label class="connect-lbl" for="cfgKey">Clave de acceso</label>
+    <input class="inp" type="password" id="cfgKey" placeholder="ME-…" style="margin-bottom:12px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      <button class="btn-ghost" style="width:auto;flex:1" onclick="syncNow()">Sincronizar ahora</button>
+      <a class="btn-ghost" id="cfgSheet" style="width:auto;flex:1;text-align:center;text-decoration:none" target="_blank" rel="noopener" hidden>Abrir mi Google Sheet</a>
+    </div>
     <div class="config-row">
       <div><div class="config-label">Auto-guardar</div><div class="config-sub">Guarda el diario cada 10s</div></div>
       <label class="toggle"><input type="checkbox" id="toggleAutoSave" checked><span class="toggle-slider"></span></label>
     </div>
+    <div class="divider"></div>
+    <div class="config-label" style="margin-bottom:2px">Avisos por Telegram</div>
+    <div class="config-row"><div><div class="config-label">Avisar antes de cada tarea</div><div class="config-sub">Con botones ✅ Hecho y ⏭ Hoy no</div></div><label class="toggle"><input type="checkbox" id="tgAvisos" onchange="tgSet('avisos',this.checked)"><span class="toggle-slider"></span></label></div>
+    <div class="config-row"><div class="config-label">Minutos de antelación</div><select class="inp" id="tgMin" style="width:auto" onchange="tgSet('min',+this.value)"><option>3</option><option>5</option><option>10</option><option>15</option></select></div>
+    <div class="config-row"><div><div class="config-label">Backtesting corto</div><div class="config-sub">Jueves 20:00 si voy por debajo del ritmo</div></div><label class="toggle"><input type="checkbox" id="tgBt" onchange="tgSet('btJueves',this.checked)"><span class="toggle-slider"></span></label></div>
+    <div class="config-row"><div><div class="config-label">Objetivos del mes</div><div class="config-sub">Día 2: si el mes anterior no llegó</div></div><label class="toggle"><input type="checkbox" id="tgDia2" onchange="tgSet('dia2',this.checked)"><span class="toggle-slider"></span></label></div>
+    <div class="config-row"><div><div class="config-label">Revisión semanal</div><div class="config-sub">Domingo 17:30 si no la he hecho</div></div><label class="toggle"><input type="checkbox" id="tgDom" onchange="tgSet('domingo',this.checked)"><span class="toggle-slider"></span></label></div>
+    <div class="config-row"><div><div class="config-label">Reflexión del día</div><div class="config-sub">Aviso si aún no la he escrito</div></div><label class="toggle"><input type="checkbox" id="tgRef" onchange="tgSet('reflexion',this.checked)"><span class="toggle-slider"></span></label></div>
+    <div class="config-row"><div class="config-label">Hora del aviso de la reflexión</div><input class="inp" type="time" id="tgRefHora" style="width:auto" onchange="tgSet('refHora',this.value||'21:30')"></div>
+    <button class="btn-ghost" style="margin-top:8px" onclick="tgProbar()">Enviar mensaje de prueba</button>
+    <div class="config-sub" style="margin-top:8px;line-height:1.6">El token del bot y mi chat id viven solo en las Propiedades del Apps Script. Comandos del bot: /pausa (solo hoy), /activar y /hoy.</div>
     <div style="margin-top:16px;display:flex;gap:8px">
       <button class="btn-ghost" onclick="closeConfig()">Cerrar</button>
-      <button class="btn-primary" onclick="saveConfig()">Guardar</button>
+      <button class="btn-primary" onclick="saveConfig()">Guardar y probar</button>
     </div>
+    <button class="connect-skip" style="margin-top:12px" onclick="disconnectCloud()">Desconectar este dispositivo</button>
     <div class="divider"></div>
     <div style="font-size:12px;color:var(--dim);line-height:1.8">
       <strong style="color:var(--muted);font-family:var(--display);letter-spacing:.06em">Cómo conectar</strong><br>
-      1. Abre Google Apps Script<br>
-      2. Menú → Gestionar implementaciones<br>
-      3. Copia la URL /exec y pégala arriba
+      1. Abre tu Google Sheet → Extensiones → Apps Script<br>
+      2. Implementar → Gestionar implementaciones<br>
+      3. Copia la URL /exec y pégala arriba, con tu clave
     </div>
   </div>
-</div>
-
-<!-- ═══ SCREEN: RUTINA ═══════════════════════════════════ -->
-<div class="screen" id="scr-rutina">
-  <div class="page-header">
-    <div>
-      <div class="page-eyebrow">Editor de rutina semanal</div>
-      <div class="page-title">Mi Rutina</div>
-    </div>
-  </div>
-
-  <div style="background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:20px;font-size:13px;color:var(--dim);line-height:1.7">
-    💡 Aquí defines las tareas fijas de cada día de la semana. Los cambios se aplican a días futuros (los que ya están cargados no cambian). Edita el nombre y la hora, o añade y elimina tareas.
-  </div>
-
-  <div id="rutinaEditor"></div>
 </div>
 
 <!-- Toast -->
@@ -1042,17 +1153,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div style="max-width:340px;width:100%;text-align:center">
     <img class="logo-copy login-logo" alt="AR FX Trading">
     <div style="font-family:var(--display);font-size:36px;font-weight:700;color:var(--fg);letter-spacing:.08em;margin-bottom:6px">MI ESPACIO</div>
-    <div style="color:var(--muted);font-size:14px;margin-bottom:36px">Tu día y tus finanzas, en un solo lugar</div>
+    <div style="color:var(--muted);font-size:14px;margin-bottom:28px">Tu día y tus finanzas, en un solo lugar</div>
 
-    <button onclick="signInWithGoogle()" id="loginBtn" style="display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:14px 20px;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r);cursor:pointer;color:var(--fg);font-family:var(--body);font-size:15px;font-weight:500;transition:border-color .2s,background .2s">
-      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
-      Continuar con Google
-    </button>
-
-    <div id="loginError" style="display:none;margin-top:16px;padding:10px 14px;background:rgba(226,105,79,.12);border:1px solid rgba(226,105,79,.3);border-radius:8px;color:var(--down);font-size:13px"></div>
-
-    <div style="margin-top:28px;color:var(--dim);font-size:12px;line-height:1.6">
-      Tus datos se guardan en la nube y son<br>solo tuyos — nadie más puede verlos.
+    <form id="connectForm" class="connect-form" autocomplete="off">
+      <label class="connect-lbl" for="cxUrl">URL de tu Google Sheet (Apps Script)</label>
+      <input class="inp" type="url" id="cxUrl" placeholder="https://script.google.com/macros/s/…/exec" required>
+      <label class="connect-lbl" for="cxKey">Clave de acceso</label>
+      <input class="inp" type="password" id="cxKey" placeholder="ME-…" required>
+      <button type="submit" class="btn-primary" id="cxBtn">Conectar</button>
+    </form>
+    <div id="loginError" style="display:none;margin-top:16px;padding:10px 14px;background:rgba(226,105,79,.12);border:1px solid rgba(226,105,79,.3);border-radius:8px;color:var(--down);font-size:13px;text-align:left"></div>
+    <button type="button" class="connect-skip" onclick="useOffline()">Seguir sin conectar (solo este dispositivo)</button>
+    <div style="margin-top:22px;color:var(--dim);font-size:12px;line-height:1.6">
+      Todo se guarda en tu propio Google Sheets.<br>Solo hace falta conectar una vez en cada dispositivo.
     </div>
   </div>
 </div>
@@ -1068,19 +1181,10 @@ let emocionesDespues = new Set();
 let chartInstances = {};
 let autoSaveTimer = null;
 
-// ── FIREBASE ──────────────────────────────────────────────
-const firebaseConfig = {
-  apiKey: "AIzaSyDqheX8Z5yrAH3hAwKbKQmZiLKRs_TBl4I",
-  authDomain: "mi-dia-artrading.firebaseapp.com",
-  projectId: "mi-dia-artrading",
-  storageBucket: "mi-dia-artrading.firebasestorage.app",
-  messagingSenderId: "164063054598",
-  appId: "1:164063054598:web:69ad2f8e7c652db9d3ec87"
-};
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-let currentUid = null;
+// ── NUBE: Google Sheets vía Apps Script ────────────────────
+const CLOUD_CFG = 'miEspacio.cloud';
+let cloud = (()=>{ try { return JSON.parse(localStorage.getItem(CLOUD_CFG)||'null'); } catch(e) { return null; } })();
+let currentUid = null; // se mantiene por compatibilidad: true cuando hay nube conectada
 
 function todayStr() {
   const d = new Date();
@@ -1093,6 +1197,7 @@ function ensureStateDefaults() {
   if (!state.diarios) state.diarios = {};
   if (!state.journals) state.journals = [];
   if (!state.config) state.config = { url:'', autoSave:true };
+  ensureM27();
 }
 
 // localStorage fallback (offline cache)
@@ -1104,47 +1209,165 @@ function saveStateLocal() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
 }
 
-// Firestore: load user's state doc
-async function loadStateFromFirestore() {
-  if (!currentUid) return;
+const cloudOn = () => !!(cloud && cloud.url && cloud.key);
+const cloudDocs = {};               // documentos que se sincronizan: midia y finanzas
+const pushTimers = {}, editSeq = {};
+let cloudReady = false, cloudQueue = Promise.resolve(), lastErrShown = 0, remoteQueued = false, pollTimer = null;
+function registerCloudDoc(name, h){ cloudDocs[name] = h; editSeq[name] = 0; }
+function docMeta(n){ try { return JSON.parse(localStorage.getItem('miEspacio.meta.'+n)||'{}'); } catch(e) { return {}; } }
+function setDocMeta(n, m){ try { localStorage.setItem('miEspacio.meta.'+n, JSON.stringify(m)); } catch(e) {} }
+function queued(fn){ const p = cloudQueue.then(fn, fn); cloudQueue = p.catch(()=>{}); return p; }
+
+async function api(body, cfg){
+  const c = cfg || cloud;
+  let r;
   try {
-    const snap = await db.collection('users').doc(currentUid).collection('data').doc('state').get();
-    if (snap.exists) {
-      state = snap.data();
-      ensureStateDefaults();
-      saveStateLocal(); // update local cache
-    } else {
-      loadStateLocal(); // first login: use local data if any
-      ensureStateDefaults();
+    r = await fetch(c.url, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({}, body, {key:c.key})) });
+  } catch(e) { throw Object.assign(new Error('Sin conexión con Google'), {code:'offline'}); }
+  let j;
+  try { j = await r.json(); } catch(e) { throw Object.assign(new Error('Google no ha respondido bien. Revisa la URL y que la implementación sea «Cualquier usuario»'), {code:'bad-response'}); }
+  if (!j.ok) throw Object.assign(new Error(j.error||'Error'), {code:j.code});
+  return j;
+}
+
+function cloudStatus(s, err){
+  const dot=document.getElementById('syncDot'), lab=document.getElementById('syncLabel');
+  if (!cloudOn()) { if(dot) dot.className='sync-dot'; if(lab) lab.textContent='solo este dispositivo'; return; }
+  if(dot) dot.className='sync-dot '+(s==='ok'?'ok':s==='err'?'err':'syncing');
+  if(lab) lab.textContent = s==='ok'?'sincronizado':s==='err'?(err&&err.code==='offline'?'sin conexión':'error al sincronizar'):'guardando…';
+  if (s==='err') {
+    console.warn('Nube:', err);
+    if (Date.now()-lastErrShown > 60000) {
+      lastErrShown = Date.now();
+      showToast(err&&err.code==='bad-key' ? '⚠️ La clave no coincide con la del Apps Script' :
+                err&&err.code==='offline' ? '⚠️ Sin conexión: se guarda aquí y se subirá al volver' : '⚠️ No se pudo sincronizar con Google Sheets');
     }
-  } catch(e) {
-    console.warn('Firestore load failed, using local:', e);
-    loadStateLocal();
   }
 }
-
-// Firestore: save (debounced)
-let firestoreSaveTimer = null;
-function saveState() {
-  saveStateLocal();
-  if (!currentUid) return;
-  clearTimeout(firestoreSaveTimer);
-  firestoreSaveTimer = setTimeout(async () => {
-    try {
-      await db.collection('users').doc(currentUid).collection('data').doc('state').set(state);
-    } catch(e) { console.warn('Firestore save failed:', e); }
-  }, 1500);
+function isTyping(root){
+  const a=document.activeElement;
+  return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && (!root || root.contains(a)));
 }
 
-// ── AUTH ──────────────────────────────────────────────────
+// Cada cambio local marca el documento y se sube a los 1,2 s
+function markDirty(name){
+  const m = docMeta(name); m.dirty = true; setDocMeta(name, m);
+  editSeq[name] = (editSeq[name]||0) + 1;
+  if (!cloudOn() || !cloudReady) return;
+  cloudStatus('syncing');
+  clearTimeout(pushTimers[name]);
+  pushTimers[name] = setTimeout(()=>pushDoc(name), 1200);
+}
+function pushDoc(name){
+  clearTimeout(pushTimers[name]); pushTimers[name] = null;
+  return queued(async ()=>{
+    if (!cloudOn()) return;
+    const seq = editSeq[name];
+    const data = JSON.parse(JSON.stringify(cloudDocs[name].get()));
+    try {
+      const j = await api({action:'save', doc:name, data});
+      const m = docMeta(name); m.rev = j.rev[name];
+      if (editSeq[name] === seq) m.dirty = false;
+      setDocMeta(name, m);
+      cloudStatus('ok');
+    } catch(e) { cloudStatus('err', e); }
+  });
+}
+// Aplica lo que llega de la nube
+function receive(name, data, rev){
+  const m = docMeta(name), h = cloudDocs[name];
+  if (!data) return;
+  if (m.dirty && !(h.preferLocal && h.preferLocal(data)))
+    showToast('Había cambios más recientes del otro dispositivo y se han cargado');
+  if (h.preferLocal && h.preferLocal(data)) { m.dirty = true; setDocMeta(name, m); pushDoc(name); return; }
+  clearTimeout(pushTimers[name]); pushTimers[name] = null;
+  h.set(data);
+  m.rev = rev; m.dirty = false; setDocMeta(name, m);
+}
+// Mira si el otro dispositivo ha guardado algo
+function checkRemote(){
+  if (!cloudOn() || !cloudReady) return;
+  return queued(async ()=>{
+    try {
+      const j = await api({action:'rev'});
+      if (j.sheet) cloud.sheet = j.sheet;
+      const need = Object.keys(cloudDocs).filter(n => (j.rev[n]||0) > (docMeta(n).rev||0));
+      if (need.length) {
+        const l = await api({action:'load', docs:need});
+        need.forEach(n => receive(n, l.docs[n], l.rev[n]));
+      }
+      if (!Object.values(pushTimers).some(Boolean)) cloudStatus('ok');
+    } catch(e) { cloudStatus('err', e); }
+  });
+}
+// Primera conexión de la sesión
+async function cloudStart(){
+  if (!cloudOn()) { cloudStatus(); return; }
+  cloudReady = false; cloudStatus('syncing');
+  try {
+    const l = await queued(()=>api({action:'load'}));
+    if (l.sheet) { cloud.sheet = l.sheet; try{localStorage.setItem(CLOUD_CFG, JSON.stringify(cloud));}catch(e){} }
+    cloudReady = true;
+    Object.keys(cloudDocs).forEach(n => {
+      const srv = l.docs[n], rev = l.rev[n]||0, m = docMeta(n), h = cloudDocs[n];
+      if (!srv) { if (h.hasRealData()) pushDoc(n); }           // hoja vacía: sube lo de este dispositivo
+      else if (rev === (m.rev||0)) { if (m.dirty) pushDoc(n); } // cambios hechos sin conexión
+      else receive(n, srv, rev);                                 // hay algo más nuevo en la hoja
+    });
+    cloudStatus('ok');
+  } catch(e) {
+    cloudStatus('err', e);
+    setTimeout(cloudStart, 30000);
+    return;
+  }
+  clearInterval(pollTimer);
+  pollTimer = setInterval(()=>{ if (document.visibilityState==='visible') checkRemote(); }, 20000);
+}
+document.addEventListener('visibilitychange', ()=>{
+  if (!cloudOn() || !cloudReady) return;
+  if (document.visibilityState==='visible') checkRemote();
+  else Object.keys(pushTimers).forEach(n => { if (pushTimers[n]) pushDoc(n); }); // sube lo pendiente al salir
+});
+window.addEventListener('focus', ()=>checkRemote());
+
+function saveState() {
+  state.rutinaEfectiva = getHorarioBase();
+  saveStateLocal();
+  markDirty('midia');
+}
+function applyRemoteState(data){
+  state = data; ensureStateDefaults(); saveStateLocal();
+  // Si estás escribiendo, refresca la pantalla cuando termines
+  if (isTyping(document.querySelector('.main'))) { remoteQueued = true; return; }
+  refreshMiDia();
+}
+function refreshMiDia(){
+  const act = document.querySelector('.screen.active'), id = act && act.id;
+  buildDayBar(); renderHoy();
+  if (id==='scr-semana') renderSemana();
+  if (id==='scr-trading') renderTrading();
+  if (id==='scr-objetivos') renderObjetivos();
+  if (id==='scr-kpis') renderKpis();
+  if (id==='scr-rutina') renderRutina();
+}
+function midiaHasData(){
+  const s = state || {};
+  return Object.keys(s.diarios||{}).length>0 || (s.journals||[]).length>0 || (s.eventos||[]).length>0 || !!s.horarioCustom ||
+    Object.values(s.tasks||{}).some(a => (a||[]).some(t => t.hecho));
+}
+registerCloudDoc('midia', { get:()=>state, set:applyRemoteState, hasRealData:midiaHasData });
+document.addEventListener('focusout', () => setTimeout(() => {
+  if (remoteQueued && !isTyping(document.querySelector('.main'))) { saveDiario(); remoteQueued = false; refreshMiDia(); }
+  if (window.finFlushRemote) window.finFlushRemote();
+}, 300));
+
+// ── ARRANQUE ──────────────────────────────────────────────
 function showLogin() {
   document.getElementById('loginScreen').style.display = 'flex';
   document.querySelector('.app').style.display = 'none';
-  // Reset login button state
-  const btn = document.getElementById('loginBtn');
-  if(btn){ btn.disabled=false; btn.style.opacity='1'; }
   const errEl = document.getElementById('loginError');
   if(errEl) errEl.style.display='none';
+  if (cloud) { document.getElementById('cxUrl').value = cloud.url||''; }
 }
 function showApp() {
   document.getElementById('loginScreen').style.display = 'none';
@@ -1152,53 +1375,53 @@ function showApp() {
 }
 function openSpace(sp) {
   document.body.dataset.space = sp;
-  document.getElementById('appName').textContent = sp==='fin' ? 'FINANZAS' : 'MI DÍA';
+  document.getElementById('appName').textContent = ({fin:'FINANZAS',tr:'TRADING'})[sp] || 'MI DÍA';
   document.querySelector('.app').style.display = 'grid';
   if (sp==='fin') switchToFinanzas('panel', document.querySelector('.nav-item[data-fin="panel"]'));
+  else if (sp==='tr') switchScreen('trading', document.querySelector('.nav-sec[data-sp="tr"] .nav-item'));
   else switchScreen('hoy', document.querySelector('.nav-sec[data-sp="dia"] .nav-item'));
   window.scrollTo(0,0);
 }
 
-function signInWithGoogle() {
-  const btn = document.getElementById('loginBtn');
-  btn.disabled = true;
-  btn.style.opacity = '0.6';
-  const provider = new firebase.auth.GoogleAuthProvider();
-  auth.signInWithPopup(provider).catch(err => {
-    const errEl = document.getElementById('loginError');
-    errEl.textContent = 'Error: ' + err.message;
-    errEl.style.display = 'block';
-    btn.disabled = false;
-    btn.style.opacity = '1';
-  });
-}
-
-function signOut() {
-  auth.signOut();
-}
-
-auth.onAuthStateChanged(async user => {
-  if (user) {
-    currentUid = user.uid;
-    // Show user info
-    const panel = document.getElementById('userPanel');
-    document.getElementById('userAvatar').src = user.photoURL || '';
-    document.getElementById('userAvatar').style.display = user.photoURL ? 'block' : 'none';
-    document.getElementById('userName').textContent = user.displayName || user.email;
-    panel.style.display = 'block';
-    // Load data then show app
-    await loadStateFromFirestore();
-    seedDemoIfEmpty();
+let appStarted = false;
+function startApp(){
+  currentUid = cloudOn() ? 'sheets' : null;
+  if (!appStarted) {
+    appStarted = true;
+    loadStateLocal();
+    if (!state.rutinaEfectiva) { state.rutinaEfectiva = getHorarioBase(); saveState(); }
     buildDayBar();
     renderHoy();
     startAutoSave();
     showApp();
-  } else {
-    currentUid = null;
-    document.getElementById('userPanel').style.display = 'none';
-    showLogin();
-  }
+  } else showApp();
+  cloudStart();
+}
+function useOffline(){
+  try { localStorage.setItem('miEspacio.offline','1'); } catch(e) {}
+  startApp();
+}
+document.getElementById('connectForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const cfg = { url: document.getElementById('cxUrl').value.trim(), key: document.getElementById('cxKey').value.trim() };
+  const btn = document.getElementById('cxBtn'), errEl = document.getElementById('loginError');
+  btn.disabled = true; btn.textContent = 'Conectando…'; errEl.style.display = 'none';
+  try {
+    const j = await api({action:'rev'}, cfg);
+    cloud = Object.assign(cfg, {sheet:j.sheet||''});
+    localStorage.setItem(CLOUD_CFG, JSON.stringify(cloud));
+    try { localStorage.removeItem('miEspacio.offline'); } catch(e) {}
+    startApp();
+  } catch(err) {
+    errEl.textContent = err.code==='bad-key' ? 'La clave no coincide con la que pusiste en el Apps Script.' : err.message;
+    errEl.style.display = 'block';
+  } finally { btn.disabled = false; btn.textContent = 'Conectar'; }
 });
+function boot(){
+  document.querySelectorAll('.logo-copy').forEach(i=>{i.src=document.querySelector('.brand img').src});
+  let offline = false; try { offline = localStorage.getItem('miEspacio.offline')==='1'; } catch(e) {}
+  if (cloudOn() || offline) startApp(); else showLogin();
+}
 
 // ── HORARIO BASE ──────────────────────────────────────────
 const HORARIO_BASE_DEFAULT = [
@@ -1319,6 +1542,7 @@ function renderRutina() {
             </select>
             <input type="number" value="${t.min}" onchange="updateRutinaField(${gi},'min',parseInt(this.value))" style="background:transparent;border:none;color:var(--dim);font-family:var(--mono);font-size:11px;width:38px;text-align:right" title="Minutos" min="1">
             <span style="color:var(--dim);font-size:10px">min</span>
+            <button onclick="toggleRutinaAviso(${gi})" style="background:none;border:none;cursor:pointer;font-size:14px;padding:0 4px;line-height:1" title="Aviso de Telegram">${t.avisar===false?'🔕':'🔔'}</button>
             <button onclick="deleteRutinaTask(${gi})" style="background:none;border:none;cursor:pointer;color:var(--down);font-size:16px;padding:0 4px;line-height:1" title="Eliminar">×</button>
           </div>`;
         }).join('')}
@@ -1370,7 +1594,7 @@ function tareasParaFecha(dateStr) {
   return getHorarioBase()
     .filter(t => t.dow.includes(dow))
     .sort((a,b) => a.hora.localeCompare(b.hora))
-    .map((t,i) => ({ id:dateStr+'_'+i, hora:t.hora, nombre:t.nombre, min:t.min, cat:t.cat, hecho:false, tipo:'base' }));
+    .map((t,i) => ({ id:dateStr+'_'+i, hora:t.hora, nombre:t.nombre, min:t.min, cat:t.cat, hecho:false, tipo:'base', avisar:t.avisar!==false }));
 }
 function getTasksForDate(dateStr) {
   if (!state.tasks[dateStr]) {
@@ -1409,7 +1633,7 @@ function buildDayBar() {
     const pill = document.createElement('div');
     pill.className = 'day-pill'+(ds===today?' today':'')+(ds===selectedDate?' active':'');
     pill.innerHTML = `<span class="dp-wd">${wd}</span><span class="dp-num">${dt.getDate()}</span>`;
-    pill.onclick = () => { selectedDate=ds; buildDayBar(); renderHoy(); updateSideDate(); };
+    pill.onclick = () => { saveDiario(); selectedDate=ds; buildDayBar(); renderHoy(); updateSideDate(); };
     bar.appendChild(pill);
   }
 }
@@ -1420,20 +1644,28 @@ function renderHoy() {
   const tasks = getTasksForDate(selectedDate);
   const list = document.getElementById('taskList');
   list.innerHTML = '';
+  const libre=!!(state.diasLibres&&state.diasLibres[selectedDate]);
   tasks.forEach(t => {
     const el = document.createElement('div');
-    el.className = 'task-item'+(t.hecho?' done':'');
+    const off = t.omitida || libre;
+    el.className = 'task-item'+(t.hecho?' done':'')+(off?' skipped':'');
     el.setAttribute('data-cat',t.cat);
     const fin = addMinutes(t.hora,t.min);
+    const idq = JSON.stringify(t.id).replace(/"/g,'&quot;');
     el.innerHTML = `
       <div class="task-check">${t.hecho?'✓':''}</div>
       <div class="task-body">
-        <div class="task-name">${t.nombre}</div>
+        <div class="task-name">${t.nombre}${t.omitida?' <span class="task-flag">hoy no</span>':''}</div>
         <div class="task-meta">
-          <span class="task-time">${t.hora} – ${fin}</span>
+          <span class="task-time">${t.hora} – ${fin}</span>${t.horaOrig&&t.horaOrig!==t.hora?`<span class="task-flag">antes ${t.horaOrig}</span>`:''}
           <span class="task-dur">${fmtMin(t.min)}</span>
           <span class="cat-badge">${t.cat}</span>
         </div>
+      </div>
+      <div class="task-acts">
+        <button type="button" title="Aviso de Telegram" onclick="event.stopPropagation();toggleAviso(${idq})">${t.avisar===false?'🔕':'🔔'}</button>
+        <button type="button" title="Cambiar la hora solo hoy" onclick="event.stopPropagation();cambiarHora(${idq})">🕐</button>
+        <button type="button" title="${t.omitida?'Recuperar la tarea':'Hoy no'}" onclick="event.stopPropagation();toggleOmitida(${idq})">${t.omitida?'↩':'⏭'}</button>
       </div>`;
     el.onclick = () => toggleTask(selectedDate,t.id);
     list.appendChild(el);
@@ -1454,23 +1686,23 @@ function renderHoy() {
   document.getElementById('dContrap1').value = diario.contrap1||'';
   document.getElementById('dContrap2').value = diario.contrap2||'';
   document.getElementById('dContrap3').value = diario.contrap3||'';
+  document.getElementById('dReflexion').value = diario.reflexion||'';
+  document.getElementById('dRefAprendi').value = diario.refAprendi||'';
+  document.getElementById('dRefAgradezco').value = diario.refAgradezco||'';
+  document.getElementById('dRefDistinto').value = diario.refDistinto||'';
   starVal = diario.stars||0; renderStars();
 
-  const total=tasks.length, hechas=tasks.filter(t=>t.hecho).length;
+  const activas = libre ? [] : tasks.filter(t=>!t.omitida);
+  const total=activas.length, hechas=activas.filter(t=>t.hecho).length;
   const pct=total?Math.round(hechas/total*100):0;
   document.getElementById('kpiHecho').textContent=`${hechas}/${total}`;
   document.getElementById('kpiBar').style.width=pct+'%';
 
-  const jour=(state.journals||[]).find(j=>j.fecha===selectedDate);
-  if(jour){
-    const v=parseFloat(jour.resultado||0);
-    const el=document.getElementById('kpiTrading');
-    el.textContent=(v>=0?'+':'')+v.toFixed(2)+'R';
-    el.className='kpi-val journal-result '+(v>0?'pos':v<0?'neg':'neu');
-  } else { document.getElementById('kpiTrading').textContent='—'; document.getElementById('kpiTrading').className='kpi-val journal-result'; }
+  { const bm=btMinRango(selectedDate,selectedDate); const el=document.getElementById('kpiTrading'); el.textContent=bm?fmtMin(bm):'—'; el.className='kpi-val num'; }
 
   const dia=state.diarios[selectedDate];
   document.getElementById('kpiVal').textContent=dia&&dia.stars?'★'.repeat(dia.stars):'—';
+  renderDayActs();
 }
 
 function toggleTask(dateStr,taskId) {
@@ -1496,30 +1728,26 @@ function renderStars() {
 }
 document.getElementById('starRow').addEventListener('click',e=>{
   const s=e.target.closest('.star'); if(!s)return;
-  starVal=parseInt(s.dataset.v); renderStars(); saveDiario();
+  starVal=parseInt(s.dataset.v); renderStars(); diarioTouched.add('stars'); saveDiario();
 });
 
 // ── DIARIO ────────────────────────────────────────────────
+const DIARIO_FIELDS = {dIntencion1:'intencion1',dIntencion2:'intencion2',dIntencion3:'intencion3',dVisualizacion:'visualizacion',
+  dCambiar1:'cambiar1',dCambiar2:'cambiar2',dCambiar3:'cambiar3',dContrap1:'contrap1',dContrap2:'contrap2',dContrap3:'contrap3',
+  dReflexion:'reflexion',dRefAprendi:'refAprendi',dRefAgradezco:'refAgradezco',dRefDistinto:'refDistinto'};
+const diarioTouched = new Set();
 function saveDiario() {
-  if(!state.diarios)state.diarios={};
-  state.diarios[selectedDate]={
-    intencion1:document.getElementById('dIntencion1').value,
-    intencion2:document.getElementById('dIntencion2').value,
-    intencion3:document.getElementById('dIntencion3').value,
-    visualizacion:document.getElementById('dVisualizacion').value,
-    cambiar1:document.getElementById('dCambiar1').value,
-    cambiar2:document.getElementById('dCambiar2').value,
-    cambiar3:document.getElementById('dCambiar3').value,
-    contrap1:document.getElementById('dContrap1').value,
-    contrap2:document.getElementById('dContrap2').value,
-    contrap3:document.getElementById('dContrap3').value,
-    stars:starVal
-  };
-  saveState(); scheduleSync();
+  if (!diarioTouched.size) return;
+  if (!state.diarios) state.diarios = {};
+  const d = Object.assign({}, state.diarios[selectedDate]||{});
+  diarioTouched.forEach(id => { if (id==='stars') d.stars = starVal; else d[DIARIO_FIELDS[id]] = document.getElementById(id).value; });
+  diarioTouched.clear();
+  state.diarios[selectedDate] = d;
+  saveState();
 }
-['dIntencion1','dIntencion2','dIntencion3','dVisualizacion','dCambiar1','dCambiar2','dCambiar3','dContrap1','dContrap2','dContrap3'].forEach(id=>{
+Object.keys(DIARIO_FIELDS).forEach(id=>{
   const el=document.getElementById(id);
-  if(el) el.addEventListener('input',()=>{ clearTimeout(autoSaveTimer); autoSaveTimer=setTimeout(saveDiario,800); });
+  if(el) el.addEventListener('input',()=>{ diarioTouched.add(id); clearTimeout(autoSaveTimer); autoSaveTimer=setTimeout(saveDiario,800); });
 });
 
 // ── ADD EVENT ─────────────────────────────────────────────
@@ -1566,7 +1794,7 @@ function renderSemana() {
   });
   renderWeekPanel();
 }
-function selectWeekDay(ds){selectedDate=ds;renderSemana();renderHoy();}
+function selectWeekDay(ds){saveDiario();selectedDate=ds;renderSemana();renderHoy();}
 function renderWeekPanel(){
   const panel=document.getElementById('weekTaskPanel'); panel.innerHTML='';
   getTasksForDate(selectedDate).forEach(t=>{
@@ -1589,50 +1817,6 @@ document.querySelectorAll('#emoAntes .emo-btn').forEach(btn=>{
 document.querySelectorAll('#emoDespues .emo-btn').forEach(btn=>{
   btn.onclick=()=>{btn.classList.toggle('selected');emocionesDespues[btn.classList.contains('selected')?'add':'delete'](btn.dataset.e);};
 });
-function guardarResultadoTrading(){
-  const v=parseFloat(document.getElementById('tResultado').value);
-  if(isNaN(v)){showToast('Escribe un valor numérico');return;}
-  ensureJournal(todayStr()).resultado=v;
-  saveState();showToast('Resultado guardado ✅');renderTrading();scheduleSync();
-}
-function guardarJournal(){
-  const j=ensureJournal(todayStr());
-  j.resultado=parseFloat(document.getElementById('tResultado').value)||null;
-  j.emocionesAntes=[...emocionesAntes];
-  j.emocionesDespues=[...emocionesDespues];
-  j.planRespetado=document.querySelector('#tradingPlan .emo-btn.selected')?.dataset.p||null;
-  j.bien=document.getElementById('tBien').value;
-  j.sabotaje=document.getElementById('tSabotaje').value;
-  j.mejorar=document.getElementById('tMejorar').value;
-  j.fecha=todayStr();
-  saveState();showToast('Journal guardado ✅');renderTrading();scheduleSync();
-}
-function ensureJournal(fecha){
-  if(!state.journals)state.journals=[];
-  let j=state.journals.find(j=>j.fecha===fecha);
-  if(!j){j={fecha,resultado:null,emocionesAntes:[],emocionesDespues:[],planRespetado:null,bien:'',sabotaje:'',mejorar:''};state.journals.push(j);}
-  return j;
-}
-function renderTrading(){
-  const list=document.getElementById('journalList'); list.innerHTML='';
-  const sorted=[...(state.journals||[])].sort((a,b)=>b.fecha.localeCompare(a.fecha));
-  if(!sorted.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">📓</div>Sin sesiones registradas</div>';return;}
-  sorted.forEach(j=>{
-    const v=parseFloat(j.resultado||0), sign=v>0?'pos':v<0?'neg':'neu';
-    const el=document.createElement('div'); el.className='journal-entry';
-    const ea=(j.emocionesAntes||[]).join(', '), ed=(j.emocionesDespues||[]).join(', ');
-    const planLabel={si:'✅ Sí, al 100%',parcial:'⚠️ Parcialmente',no:'❌ No lo respeté'};
-    el.innerHTML=`<div class="journal-date">${j.fecha}</div>
-      <div class="journal-result ${sign}">${v>=0?'+':''}${v.toFixed(2)}R</div>
-      ${j.planRespetado?`<div class="journal-mood" style="margin-top:6px">Plan: ${planLabel[j.planRespetado]||j.planRespetado}</div>`:''}
-      ${ea?`<div class="journal-mood">Antes: ${ea}</div>`:''}
-      ${ed?`<div class="journal-mood">Después: ${ed}</div>`:''}
-      ${j.bien?`<div class="journal-body"><strong style="color:var(--up)">✓ Bien:</strong> ${j.bien}</div>`:''}
-      ${j.sabotaje?`<div class="journal-body"><strong style="color:var(--down)">⚡ Sabotaje:</strong> ${j.sabotaje}</div>`:''}
-      ${j.mejorar?`<div class="journal-body"><strong style="color:var(--gold)">→ Mañana:</strong> ${j.mejorar}</div>`:''}`;
-    list.appendChild(el);
-  });
-}
 
 // ── KPI CHARTS ────────────────────────────────────────────
 function renderKpis(){
@@ -1643,21 +1827,18 @@ function renderKpis(){
     const ds=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
     const t=state.tasks[ds];
     if(!t||!t.length)break;
-    if(t.filter(x=>x.hecho).length/t.length>=0.5)racha++;
+    const ta=t.filter(x=>!x.omitida);
+    if(!ta.length){dt.setDate(dt.getDate()-1);continue;}
+    if(ta.filter(x=>x.hecho).length/ta.length>=0.5)racha++;
     else break;
     dt.setDate(dt.getDate()-1);
   }
   document.getElementById('kRacha').textContent=racha;
   const mes=today.slice(0,7), mesDates=allDates.filter(d=>d.startsWith(mes));
   let totalMes=0,hechasMes=0;
-  mesDates.forEach(d=>{const t=state.tasks[d];if(t){totalMes+=t.length;hechasMes+=t.filter(x=>x.hecho).length;}});
+  mesDates.forEach(d=>{const t=state.tasks[d];if(t){const ta=t.filter(x=>!x.omitida);totalMes+=ta.length;hechasMes+=ta.filter(x=>x.hecho).length;}});
   document.getElementById('kTareasMes').textContent=totalMes?Math.round(hechasMes/totalMes*100)+'%':'—';
-  const mesJours=(state.journals||[]).filter(j=>j.fecha&&j.fecha.startsWith(mes));
-  const pnl=mesJours.reduce((s,j)=>s+parseFloat(j.resultado||0),0);
-  const pnlEl=document.getElementById('kPnl');
-  pnlEl.textContent=(pnl>=0?'+':'')+pnl.toFixed(2)+'R';
-  pnlEl.className='kpi-val journal-result '+(pnl>0?'pos':pnl<0?'neg':'neu');
-  document.getElementById('kPnlSub').textContent=mesJours.length+' sesiones';
+  { const lu=lunesDe(today); const bm=btMinRango(lu,sumaDias(lu,6)); const el=document.getElementById('kPnl'); el.textContent=(bm/60).toFixed(1)+'h'; el.className='kpi-val'; document.getElementById('kPnlSub').textContent='esta semana · objetivo 5h'; }
   let saludT=0,saludH=0;
   mesDates.forEach(d=>{const t=state.tasks[d];if(t){const s=t.filter(x=>x.cat==='Salud');saludT+=s.length;saludH+=s.filter(x=>x.hecho).length;}});
   document.getElementById('kSalud').textContent=saludT?Math.round(saludH/saludT*100)+'%':'—';
@@ -1673,13 +1854,13 @@ function renderKpis(){
   for(let i=13;i>=0;i--){
     const dd=new Date();dd.setDate(dd.getDate()-i);
     const ds=dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0')+'-'+String(dd.getDate()).padStart(2,'0');
-    const t=state.tasks[ds];
-    last14.push({label:String(dd.getDate()),pct:t&&t.length?Math.round(t.filter(x=>x.hecho).length/t.length*100):0});
+    const t=(state.tasks[ds]||[]).filter(x=>!x.omitida);
+    last14.push({label:String(dd.getDate()),pct:t.length?Math.round(t.filter(x=>x.hecho).length/t.length*100):0});
   }
   renderBar('chartCompletadas',last14.map(d=>d.label),last14.map(d=>d.pct),{color:'rgba(214,170,74,.8)',suffix:'%',max:100});
 
-  const pnlData=(state.journals||[]).filter(j=>j.fecha&&j.fecha.startsWith(mes)).sort((a,b)=>a.fecha.localeCompare(b.fecha));
-  renderBarPnl('chartPnl',pnlData.map(j=>j.fecha.slice(5)),pnlData.map(j=>parseFloat(j.resultado||0)));
+  const sem8=[]; for(let i=7;i>=0;i--){ const lu=sumaDias(lunesDe(today),-7*i); sem8.push({l:lu.slice(8)+'/'+lu.slice(5,7),h:Math.round(btMinRango(lu,sumaDias(lu,6))/6)/10}); }
+  renderBar('chartPnl',sem8.map(s=>s.l),sem8.map(s=>s.h),{color:'rgba(106,166,224,.8)',suffix:'h'});
 
   const last28=[];
   for(let i=27;i>=0;i--){
@@ -1720,31 +1901,44 @@ function renderDoughnut(id,labels,data,colors){
   chartInstances[id]=new Chart(ctx,{type:'doughnut',data:{labels,datasets:[{data,backgroundColor:colors,borderWidth:2,borderColor:'#1c1813'}]},options:{responsive:true,cutout:'65%',plugins:{legend:{position:'bottom',labels:{color:'#a69a86',font:{size:11},padding:10}},tooltip:{callbacks:{label:c=>c.label+': '+c.formattedValue+'h'}}}}});
 }
 
-// ── SYNC ──────────────────────────────────────────────────
-let syncTimeout=null;
-function scheduleSync(){clearTimeout(syncTimeout);syncTimeout=setTimeout(sync,2000);}
-function scheduleSyncIfToday(d){if(d===todayStr())scheduleSync();}
-async function sync(){
-  const url=state.config&&state.config.url;
-  if(!url)return;
-  setSyncState('syncing');
-  try{
-    const tasks=getTasksForDate(todayStr()), diario=state.diarios&&state.diarios[todayStr()], jour=(state.journals||[]).find(j=>j.fecha===todayStr());
-    const resp=await fetch(url,{method:'POST',body:JSON.stringify({action:'sync_web',fecha:todayStr(),tasks:tasks.map(t=>({nombre:t.nombre,cat:t.cat,hora:t.hora,min:t.min,hecho:t.hecho})),intencion:diario&&diario.intencion||'',nota:diario&&diario.nota||'',valoracion:diario&&diario.stars||'',resultado_trading:jour&&jour.resultado||'',emociones_antes:jour&&jour.emocionesAntes||[],emociones_despues:jour&&jour.emocionesDespues||[],notas_sesion:jour&&jour.notas||''})});
-    setSyncState(resp.ok?'ok':'err');
-    document.getElementById('syncLabel').textContent=resp.ok?'sincronizado':'error';
-  }catch(e){setSyncState('err');document.getElementById('syncLabel').textContent='sin conexión';}
-}
-function setSyncState(s){
-  const dot=document.getElementById('syncDot');
-  dot.className='sync-dot '+s;
-  setTimeout(()=>{if(s!=='syncing'){dot.className='sync-dot';document.getElementById('syncLabel').textContent='local';}},3000);
-}
+// La antigua sincronización con el Apps Script del checklist queda sustituida por Google Sheets
+function scheduleSync(){}
+function scheduleSyncIfToday(){}
 
 // ── CONFIG ────────────────────────────────────────────────
-function openConfig(){document.getElementById('cfgUrl').value=state.config.url||'';document.getElementById('configModal').classList.add('open');}
+function openConfig(){
+  document.getElementById('cfgUrl').value = cloud&&cloud.url||'';
+  document.getElementById('cfgKey').value = cloud&&cloud.key||'';
+  document.getElementById('cfgStatus').textContent = cloudOn() ? 'Conectado · '+document.getElementById('syncLabel').textContent : 'Sin conectar: los datos solo están en este dispositivo';
+  const a = document.getElementById('cfgSheet');
+  if (cloud && cloud.sheet) { a.href = cloud.sheet; a.hidden = false; } else a.hidden = true;
+  cfgTgSync();
+  document.getElementById('configModal').classList.add('open');
+}
 function closeConfig(){document.getElementById('configModal').classList.remove('open');}
-function saveConfig(){state.config.url=document.getElementById('cfgUrl').value.trim();saveState();closeConfig();showToast('Configuración guardada ✅');}
+async function saveConfig(){
+  const cfg = { url: document.getElementById('cfgUrl').value.trim(), key: document.getElementById('cfgKey').value.trim() };
+  if (!cfg.url || !cfg.key) { showToast('Pon la URL y la clave'); return; }
+  try {
+    const j = await api({action:'rev'}, cfg);
+    cloud = Object.assign(cfg, {sheet:j.sheet||''});
+    localStorage.setItem(CLOUD_CFG, JSON.stringify(cloud));
+    try { localStorage.removeItem('miEspacio.offline'); } catch(e) {}
+    closeConfig(); showToast('Conectado a Google Sheets ✅');
+    currentUid = 'sheets'; cloudStart();
+  } catch(err) { showToast(err.code==='bad-key' ? '⚠️ La clave no coincide' : '⚠️ '+err.message); }
+}
+function syncNow(){
+  if (!cloudOn()) { showToast('Primero conecta tu Google Sheet'); return; }
+  saveDiario();
+  Object.keys(cloudDocs).forEach(n => { if (docMeta(n).dirty) pushDoc(n); });
+  checkRemote(); showToast('Sincronizando…');
+}
+function disconnectCloud(){
+  cloud = null; currentUid = null; cloudReady = false; clearInterval(pollTimer);
+  try { localStorage.removeItem(CLOUD_CFG); } catch(e) {}
+  closeConfig(); cloudStatus(); showToast('Este dispositivo ya no sincroniza');
+}
 
 // ── SCREEN SWITCH ─────────────────────────────────────────
 function switchScreen(name,btn){
@@ -1754,6 +1948,7 @@ function switchScreen(name,btn){
   btn.classList.add('active');
   if(name==='semana')renderSemana();
   if(name==='trading')renderTrading();
+  if(name==='objetivos')renderObjetivos();
   if(name==='kpis')renderKpis();
   if(name==='rutina')renderRutina();
 }
@@ -1801,14 +1996,399 @@ function seedDemoIfEmpty(){
 }
 
 // ── INIT ─────────────────────────────────────────────────
-// Main init is triggered by auth.onAuthStateChanged above.
-// We only start the autosave interval after auth is confirmed.
 function startAutoSave(){
-  setInterval(()=>{if(state.config&&state.config.autoSave)saveDiario();},10000);
+  setInterval(saveDiario, 10000); // solo guarda si has escrito algo
 }
-// Show login screen immediately while Firebase auth resolves
-document.querySelectorAll('.logo-copy').forEach(i=>{i.src=document.querySelector('.brand img').src});
-showLogin();
+window.addEventListener('DOMContentLoaded', boot);
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   MÓDULO 2027 · Trading, Objetivos, avisos de Telegram
+   (se apoya en state, saveState, showToast, fmtMin… de arriba)
+   ═══════════════════════════════════════════════════════════ */
+const OBJ27 = {
+  '2027-01':[9,1700,8],  '2027-02':[9,2700,6],  '2027-03':[10,3000,7],
+  '2027-04':[12,3200,8], '2027-05':[14,4000,10], '2027-06':[16,4400,12],
+  '2027-07':[18,4900,14],'2027-08':[20,5700,16], '2027-09':[22,6200,17],
+  '2027-10':[24,7400,19],'2027-11':[26,8100,20], '2027-12':[28,8400,22]
+};                                   // [cuentas objetivo, retiros objetivo $, cuentas mínimo]
+const TRIM_MIN27 = [600,1500,2300,3400];
+const BT_SEM_MIN = 300, BT_ANIO_H = 260;
+const MESES27 = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const LINKS_DEF = {
+  plan:'https://claude.ai/artifact/SXCicWVKLM6gN28FJDhCGn',
+  asr:'https://claude.ai/code/artifact/f5f4951e-4fce-4131-b2d3-145497eeacf5',
+  tradinverso:''
+};
+const presupChallenges = m => m < '2027-04' ? 250 : 450;
+
+const p2 = n => String(n).padStart(2,'0');
+const ymd = d => d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const hhmm = ms => { const d=new Date(ms); return p2(d.getHours())+':'+p2(d.getMinutes()); };
+const id27 = () => Math.random().toString(36).slice(2,10);
+const h27 = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n27 = v => { const x=parseFloat(String(v).replace(',','.')); return isFinite(x)?x:0; };
+const miles27 = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+function lunesDe(ds){ const d=new Date(ds+'T12:00:00'); d.setDate(d.getDate()-((d.getDay()+6)%7)); return ymd(d); }
+function sumaDias(ds,n){ const d=new Date(ds+'T12:00:00'); d.setDate(d.getDate()+n); return ymd(d); }
+function mesAnt27(ds){ const y=+ds.slice(0,4), m=+ds.slice(5,7); const d=new Date(y,m-2,1); return d.getFullYear()+'-'+p2(d.getMonth()+1); }
+function sumaMes27(ym,k){ const y=+ym.slice(0,4), m=+ym.slice(5,7); const d=new Date(y,m-1+k,1); return d.getFullYear()+'-'+p2(d.getMonth()+1); }
+function nombreMes27(ym){ return MESES27[+ym.slice(5,7)-1]+' '+ym.slice(0,4); }
+function btMinRango(a,b){ return (state.bt||[]).filter(s=>s.fecha>=a&&s.fecha<=b).reduce((t,s)=>t+(+s.min||0),0); }
+function hmin(m){ const h=Math.floor(m/60), mm=Math.round(m%60); return h+' h '+p2(mm)+' min'; }
+
+function ensureM27(){
+  state.bt = state.bt || [];
+  state.cierres = state.cierres || {};
+  state.diasLibres = state.diasLibres || {};
+  state.revSem = state.revSem || {};
+  state.objSem = state.objSem || {};
+  state.tg = Object.assign({avisos:true,min:5,btJueves:true,dia2:true,domingo:true,reflexion:true,refHora:'21:30'}, state.tg||{});
+  state.links = Object.assign({}, LINKS_DEF, state.links||{});
+}
+
+/* ── Acciones de cada tarea (Hoy) ─────────────────────────── */
+function tareaPorId(id){ return getTasksForDate(selectedDate).find(t=>t.id===id); }
+function toggleAviso(id){ const t=tareaPorId(id); if(!t)return; t.avisar = t.avisar===false; saveState(); renderHoy(); showToast(t.avisar===false?'Sin aviso de Telegram para esta tarea':'Aviso de Telegram activado'); }
+function toggleOmitida(id){ const t=tareaPorId(id); if(!t)return; t.omitida=!t.omitida; saveState(); renderHoy(); showToast(t.omitida?'Hoy no: se salta esta tarea':'Tarea recuperada'); }
+function cambiarHora(id){
+  const t=tareaPorId(id); if(!t)return;
+  const nueva=prompt('Nueva hora solo para este día (HH:MM)', t.hora);
+  if(nueva===null)return;
+  if(!/^([01]?\d|2[0-3]):[0-5]\d$/.test(nueva.trim())){ showToast('Escribe la hora como 18:30'); return; }
+  const [hh,mm]=nueva.trim().split(':'); const hora=p2(hh)+':'+mm;
+  if(!t.horaOrig) t.horaOrig=t.hora;
+  t.hora=hora;
+  state.tasks[selectedDate].sort((a,b)=>a.hora.localeCompare(b.hora));
+  saveState(); renderHoy(); showToast('Hora cambiada a las '+hora);
+}
+function toggleDiaLibre(){ ensureM27(); const d=selectedDate; if(state.diasLibres[d]) delete state.diasLibres[d]; else state.diasLibres[d]=true; saveState(); renderHoy(); }
+function reactivarAvisos(){ delete state.tgPausa; saveState(); renderHoy(); showToast('Avisos activados'); }
+function toggleRutinaAviso(gi){
+  if(!state.horarioCustom) state.horarioCustom = JSON.parse(JSON.stringify(HORARIO_BASE_DEFAULT));
+  state.horarioCustom[gi].avisar = state.horarioCustom[gi].avisar===false;
+  renderRutina();
+}
+
+function irA(space, screen){
+  openSpace(space);
+  const btn=[...document.querySelectorAll('.nav-sec[data-sp="'+space+'"] .nav-item')].find(b=>(b.getAttribute('onclick')||'').includes("'"+screen+"'"));
+  if(btn) switchScreen(screen, btn);
+}
+
+function renderDayActs(){
+  const el=document.getElementById('dayActs'); if(!el)return;
+  ensureM27();
+  const hoy=todayStr(), ahora=new Date();
+  const libre=!!state.diasLibres[selectedDate];
+  let h=`<button type="button" class="chip-btn ${libre?'on':''}" onclick="toggleDiaLibre()">🏖 Día libre${libre?' ✓':''}</button>`;
+  if(state.tgPausa===hoy && selectedDate===hoy) h+=`<span class="note27">⏸ Avisos de Telegram en pausa hoy <button type="button" class="chip-btn" onclick="reactivarAvisos()">Reactivar</button></span>`;
+  if(selectedDate===hoy){
+    if(ahora.getDay()===0 && ahora.getHours()>=17 && !state.revSem[lunesDe(hoy)])
+      h+=`<span class="note27">📋 Toca la revisión semanal <button type="button" class="chip-btn" onclick="irA('tr','objetivos')">Hacerla</button></span>`;
+    const pm=mesAnt27(hoy);
+    if(OBJ27[pm] && +hoy.slice(8)<=10 && !state.cierres[pm])
+      h+=`<span class="note27">📅 Falta el cierre de ${nombreMes27(pm)} <button type="button" class="chip-btn" onclick="irA('tr','trading')">Cerrar mes</button></span>`;
+  }
+  el.innerHTML=h;
+}
+
+/* ── Telegram (configuración) ─────────────────────────────── */
+function cfgTgSync(){
+  ensureM27(); const t=state.tg;
+  document.getElementById('tgAvisos').checked=t.avisos!==false;
+  document.getElementById('tgMin').value=String(t.min||5);
+  document.getElementById('tgBt').checked=t.btJueves!==false;
+  document.getElementById('tgDia2').checked=t.dia2!==false;
+  document.getElementById('tgDom').checked=t.domingo!==false;
+  document.getElementById('tgRef').checked=t.reflexion!==false;
+  document.getElementById('tgRefHora').value=t.refHora||'21:30';
+}
+function tgSet(k,v){ ensureM27(); state.tg[k]=v; saveState(); }
+async function tgProbar(){
+  if(!cloudOn()){ showToast('Primero conecta tu Google Sheet'); return; }
+  try { await api({action:'tgtest'}); showToast('Mensaje enviado: mira tu Telegram'); }
+  catch(e){ showToast('⚠️ '+(e.message||'No se pudo enviar')); }
+}
+
+/* ── TRADING: contador de backtesting + cierre mensual ───── */
+let trMes = null, btInterval = null;
+
+function btStart(){ ensureM27(); if(state.btRun||state.btPend)return; state.btRun={ini:Date.now(),fecha:todayStr()}; saveState(); renderTrading(); }
+function btStop(){
+  const r=state.btRun; if(!r)return;
+  const fin=Date.now();
+  state.btPend={fecha:r.fecha,ini:hhmm(r.ini),fin:hhmm(fin),min:Math.max(1,Math.round((fin-r.ini)/60000))};
+  delete state.btRun; saveState(); renderTrading();
+}
+function btSave(){
+  const p=state.btPend; if(!p)return;
+  const nota=(document.getElementById('btNota')||{}).value||'';
+  state.bt.push({id:id27(),fecha:p.fecha,ini:p.ini,fin:p.fin,min:p.min,nota:nota.trim()});
+  delete state.btPend; saveState(); renderTrading(); showToast('Sesión de backtesting guardada ✅');
+}
+function btDiscard(){ if(!confirm('¿Descartar esta sesión?'))return; delete state.btPend; delete state.btRun; saveState(); renderTrading(); }
+function btManual(){
+  const f=document.getElementById('btmFecha').value, m=Math.round(n27(document.getElementById('btmMin').value));
+  if(!f||m<=0){ showToast('Pon la fecha y los minutos'); return; }
+  state.bt.push({id:id27(),fecha:f,ini:'',fin:'',min:m,nota:document.getElementById('btmNota').value.trim()});
+  saveState(); renderTrading(); showToast('Sesión añadida ✅');
+}
+function btDel(id){ if(!confirm('¿Borrar esta sesión?'))return; state.bt=state.bt.filter(s=>s.id!==id); saveState(); renderTrading(); }
+
+function editarEnlace(k){
+  const nombres={plan:'Plan de trading 2027',asr:'Registro ASR 2027',tradinverso:'Tradinverso (diario)'};
+  const v=prompt('Enlace de '+nombres[k], state.links[k]||'');
+  if(v===null)return;
+  state.links[k]=v.trim(); saveState(); renderTrading();
+}
+
+function cierreMesPorDefecto(){
+  const hoy=todayStr();
+  const m = +hoy.slice(8)<=10 ? mesAnt27(hoy) : hoy.slice(0,7);
+  return m;
+}
+function cierreGuardar(){
+  const m=document.getElementById('cmMes').value;
+  const g=id=>document.getElementById(id).value.trim();
+  if(g('cmCuentas')===''||g('cmRetiros')===''){ showToast('Pon al menos cuentas y retiros'); return; }
+  state.cierres[m]={cuentas:n27(g('cmCuentas')),retiros:n27(g('cmRetiros')),gasto:g('cmGasto')===''?'':n27(g('cmGasto')),wr:g('cmWr')===''?'':n27(g('cmWr')),
+    nota:g('cmNota'),cambio:g('cmCambio'),ts:new Date().toISOString()};
+  saveState(); renderTrading(); showToast('Cierre de '+nombreMes27(m)+' guardado ✅');
+}
+function cierreBorrar(m){ if(!confirm('¿Borrar el cierre de '+nombreMes27(m)+'?'))return; delete state.cierres[m]; saveState(); renderTrading(); }
+
+function chip27(ok, warn, txt){ return `<span class="chip27 ${ok?'ok':warn?'warn':'bad'}">${txt}</span>`; }
+
+function estadoCierre(m, c){
+  const o=OBJ27[m]; if(!o||!c) return null;
+  const out=[];
+  out.push({k:'Cuentas',v:c.cuentas,obj:o[0],min:o[2],ok:c.cuentas>=o[0],warn:c.cuentas>=o[2]});
+  out.push({k:'Retiros',v:c.retiros,obj:o[1],unit:' $',ok:c.retiros>=o[1],warn:c.retiros>=o[1]*0.7});
+  if(c.gasto!==''&&c.gasto!=null) out.push({k:'Challenges',v:c.gasto,obj:presupChallenges(m),unit:' $',inv:true,ok:c.gasto<=presupChallenges(m),warn:c.gasto<=presupChallenges(m)*1.2});
+  if(c.wr!==''&&c.wr!=null) out.push({k:'WR',v:c.wr,obj:45,unit:' %',ok:c.wr>=45,warn:c.wr>=42});
+  return out;
+}
+
+function renderTrading(){
+  const w=document.getElementById('trWrap'); if(!w)return;
+  ensureM27();
+  const hoy=todayStr(), lu=lunesDe(hoy), dom=sumaDias(lu,6), ym=hoy.slice(0,7), yy=hoy.slice(0,4);
+  const minHoy=btMinRango(hoy,hoy), minSem=btMinRango(lu,dom), minMes=btMinRango(ym+'-01',ym+'-31'), minAnio=btMinRango(yy+'-01-01',yy+'-12-31');
+  const pSem=Math.min(100,Math.round(minSem/BT_SEM_MIN*100));
+  const corriendo=!!state.btRun, pend=state.btPend;
+
+  // enlaces
+  const L=state.links;
+  const enlace=(k,ic,txt)=> L[k]
+    ? `<div class="lk27"><a class="lk27-a" href="${h27(L[k])}" target="_blank" rel="noopener">${ic} ${txt}</a><button type="button" class="lk27-e" title="Cambiar enlace" onclick="editarEnlace('${k}')">✎</button></div>`
+    : `<div class="lk27"><button type="button" class="lk27-a" onclick="editarEnlace('${k}')">＋ Añadir enlace de ${txt}</button></div>`;
+
+  // sesiones
+  const sesiones=[...state.bt].sort((a,b)=>(b.fecha+(b.ini||'')).localeCompare(a.fecha+(a.ini||''))).slice(0,10);
+
+  // cierre mensual
+  const opts=[]; for(let k=1;k<=12;k++) opts.push('2027-'+p2(k));
+  const def=cierreMesPorDefecto(); if(!opts.includes(def)) opts.unshift(def);
+  if(!trMes||!opts.includes(trMes)) trMes=def;
+  const c=state.cierres[trMes]||{}, o=OBJ27[trMes];
+  const est=estadoCierre(trMes,state.cierres[trMes]);
+  const cierres=Object.keys(state.cierres).sort().reverse().slice(0,12);
+
+  w.innerHTML=`
+  <div class="page-header"><div><div class="page-eyebrow">Plan 2027</div><div class="page-title">Trading</div></div></div>
+
+  <div class="m27-card">
+    <div class="m27-eyebrow">Mi plan y mi registro</div>
+    <div class="lk27-row">${enlace('plan','📘','Plan de trading 2027')}${enlace('asr','📊','Registro ASR 2027')}${enlace('tradinverso','📓','Tradinverso')}</div>
+  </div>
+
+  <div class="m27-card">
+    <div class="m27-eyebrow">Backtesting</div>
+    <div class="bt-clock num ${corriendo?'':'idle'}" id="btClock">00:00:00</div>
+    <div class="bt-row">
+      ${corriendo?`<button type="button" class="btn-primary bt-btn" onclick="btStop()">⏹ Parar</button>`
+        : pend?'':`<button type="button" class="btn-primary bt-btn" onclick="btStart()">▶ Empezar sesión</button>`}
+    </div>
+    ${pend?`<div class="bt-pend">
+        <div class="diario-label">Sesión de ${pend.ini} a ${pend.fin} · ${fmtMin(pend.min)}</div>
+        <textarea class="diario-ta compact" id="btNota" placeholder="Nota opcional: qué he probado o qué he aprendido"></textarea>
+        <div class="bt-row"><button type="button" class="btn-ghost" style="width:auto" onclick="btDiscard()">Descartar</button><button type="button" class="btn-primary" style="width:auto" onclick="btSave()">Guardar sesión</button></div>
+      </div>`:''}
+    <div class="m27-grid" style="margin-top:14px">
+      <div class="m27-kpi"><div class="l">Hoy</div><div class="v num">${minHoy?fmtMin(minHoy):'—'}</div></div>
+      <div class="m27-kpi"><div class="l">Esta semana</div><div class="v num">${hmin(minSem)}</div><div class="progress-bar-wrap"><div class="progress-bar" style="width:${pSem}%"></div></div><div class="s">objetivo 5 h</div></div>
+      <div class="m27-kpi"><div class="l">Este mes</div><div class="v num">${(minMes/60).toFixed(1)} h</div></div>
+      <div class="m27-kpi"><div class="l">Este año</div><div class="v num">${(minAnio/60).toFixed(0)} h</div><div class="s">de ${BT_ANIO_H} h</div></div>
+    </div>
+    <details class="bt-det"><summary>Añadir una sesión a mano</summary>
+      <div class="m27-form">
+        <input class="inp" type="date" id="btmFecha" value="${hoy}">
+        <input class="inp num" type="number" id="btmMin" min="1" placeholder="Minutos">
+        <input class="inp" type="text" id="btmNota" placeholder="Nota (opcional)">
+        <button type="button" class="btn-primary" style="width:auto" onclick="btManual()">Añadir</button>
+      </div>
+    </details>
+    ${sesiones.length?`<div class="bt-list">${sesiones.map(s=>`<div class="bt-it"><span class="num">${s.fecha.slice(8)}/${s.fecha.slice(5,7)}${s.ini?' · '+s.ini+'–'+s.fin:''}</span><b class="num">${fmtMin(s.min)}</b><span class="bt-n">${h27(s.nota)}</span><button type="button" class="bt-x" onclick="btDel('${s.id}')" title="Borrar">×</button></div>`).join('')}</div>`:''}
+  </div>
+
+  <div class="m27-card">
+    <div class="m27-eyebrow">Cierre mensual</div>
+    <div class="m27-form" style="margin-bottom:10px">
+      <select class="inp" id="cmMes" onchange="trMes=this.value;renderTrading()">${opts.map(m=>`<option value="${m}" ${m===trMes?'selected':''}>${nombreMes27(m)}</option>`).join('')}</select>
+    </div>
+    ${o?`<div class="m27-sub">Objetivo de ${nombreMes27(trMes)}: <b>${o[0]} cuentas</b> (mínimo ${o[2]}) · <b>${miles27(o[1])} $</b> de retiros · challenges hasta ${presupChallenges(trMes)} $ · WR ≥ 45 %</div>`
+        :`<div class="m27-sub">Este mes no tiene objetivo del plan; el cierre se guarda igualmente.</div>`}
+    <div class="m27-grid4">
+      <label>Cuentas<input class="inp num" type="number" id="cmCuentas" min="0" value="${c.cuentas??''}"></label>
+      <label>Retiros ($)<input class="inp num" type="number" id="cmRetiros" min="0" value="${c.retiros??''}"></label>
+      <label>Challenges ($)<input class="inp num" type="number" id="cmGasto" min="0" value="${c.gasto??''}"></label>
+      <label>WR (%)<input class="inp num" type="number" id="cmWr" min="0" max="100" step="0.1" value="${c.wr??''}"></label>
+    </div>
+    <label class="m27-l">Nota del mes<textarea class="diario-ta compact" id="cmNota" placeholder="Qué ha pasado este mes">${h27(c.nota||'')}</textarea></label>
+    <label class="m27-l">Qué cambio el mes que viene<textarea class="diario-ta compact" id="cmCambio" placeholder="Una cosa concreta">${h27(c.cambio||'')}</textarea></label>
+    <div class="bt-row"><button type="button" class="btn-primary" style="width:auto" onclick="cierreGuardar()">Guardar cierre</button></div>
+    ${est?`<div class="chips27">${est.map(e=>chip27(e.ok,e.warn,e.k+': '+(e.unit==' $'?miles27(e.v):e.v)+(e.unit||'')+(e.inv?' (máx '+e.obj+')':' / '+(e.unit==' $'?miles27(e.obj):e.obj)))).join('')}</div>`:''}
+    <div class="m27-note">Estos cuatro datos alimentan el ASR del último domingo del mes y el aviso de Telegram del día 2.</div>
+  </div>
+
+  ${cierres.length?`<div class="m27-card"><div class="m27-eyebrow">Cierres guardados</div>
+    <div class="m27-tw"><table class="m27-table"><thead><tr><th>Mes</th><th>Cuentas</th><th>Retiros</th><th>Challenges</th><th>WR</th><th></th></tr></thead><tbody>
+    ${cierres.map(m=>{const c=state.cierres[m],o=OBJ27[m];return `<tr><td>${nombreMes27(m)}</td>
+      <td class="num">${c.cuentas}${o?' '+(c.cuentas>=o[0]?'✅':c.cuentas>=o[2]?'⚠️':'🔻'):''}</td>
+      <td class="num">${miles27(c.retiros)}${o?' '+(c.retiros>=o[1]?'✅':'⚠️'):''}</td>
+      <td class="num">${c.gasto===''||c.gasto==null?'—':miles27(c.gasto)}</td>
+      <td class="num">${c.wr===''||c.wr==null?'—':c.wr+' %'}</td>
+      <td><button type="button" class="bt-x" onclick="cierreBorrar('${m}')" title="Borrar">×</button></td></tr>`}).join('')}
+    </tbody></table></div></div>`:''}`;
+
+  clearInterval(btInterval);
+  if(corriendo){
+    const tick=()=>{ const el=document.getElementById('btClock'); if(!el||!state.btRun){clearInterval(btInterval);return;}
+      const s=Math.max(0,Math.floor((Date.now()-state.btRun.ini)/1000));
+      el.textContent=p2(Math.floor(s/3600))+':'+p2(Math.floor(s%3600/60))+':'+p2(s%60); };
+    tick(); btInterval=setInterval(tick,1000);
+  }
+}
+
+/* ── OBJETIVOS: anual → trimestral → mensual → semanal ──── */
+function objSemGuardar(){
+  const k=lunesDe(todayStr());
+  state.objSem[k]=[1,2,3].map(i=>document.getElementById('osm'+i).value.trim());
+  saveState(); showToast('Objetivos de la semana guardados ✅');
+}
+function revSemGuardar(){
+  const k=lunesDe(todayStr());
+  const g=id=>document.getElementById(id).value.trim();
+  state.revSem[k]={bien:g('rvBien'),ajusto:g('rvAjusto'),accion:g('rvAccion'),ts:new Date().toISOString()};
+  saveState(); renderObjetivos(); showToast('Revisión semanal guardada ✅');
+}
+
+function renderObjetivos(){
+  const w=document.getElementById('objWrap'); if(!w)return;
+  ensureM27();
+  const hoy=todayStr(), lu=lunesDe(hoy), dom=sumaDias(lu,6), anio='2027';
+  const meses=Object.keys(OBJ27);
+  const cl=m=>state.cierres[m];
+  const retirosAnio=meses.reduce((t,m)=>t+(cl(m)?+cl(m).retiros||0:0),0);
+  const objRetirosAnio=meses.reduce((t,m)=>t+OBJ27[m][1],0);
+  const ultimo=[...meses].reverse().find(m=>cl(m));
+  const horasAnio=btMinRango(anio+'-01-01',anio+'-12-31')/60;
+  const wrs=meses.map(m=>cl(m)&&cl(m).wr!==''&&cl(m).wr!=null?+cl(m).wr:null).filter(x=>x!=null);
+  const wrMed=wrs.length?wrs.reduce((a,b)=>a+b,0)/wrs.length:null;
+  const bar=(v,max)=>`<div class="progress-bar-wrap"><div class="progress-bar" style="width:${Math.min(100,Math.round(v/max*100))}%"></div></div>`;
+
+  const trims=[0,1,2,3].map(q=>{
+    const ms=meses.slice(q*3,q*3+3);
+    const real=ms.reduce((t,m)=>t+(cl(m)?+cl(m).retiros||0:0),0), obj=ms.reduce((t,m)=>t+OBJ27[m][1],0);
+    const min=TRIM_MIN27[q];
+    return `<tr><td>T${q+1}</td><td class="num">${miles27(real)} $</td><td class="num">${miles27(min)} $</td><td class="num">${miles27(obj)} $</td><td>${real>=obj?'✅':real>=min?'⚠️':ms.every(m=>!cl(m))?'—':'🔻'}</td></tr>`;
+  }).join('');
+
+  const filasMes=meses.map(m=>{
+    const o=OBJ27[m], c=cl(m), act=m===hoy.slice(0,7);
+    return `<tr class="${act?'cur':''}"><td>${nombreMes27(m).split(' ')[0]}</td>
+      <td class="num">${c?c.cuentas:'—'} / ${o[0]} <span class="dim">(mín ${o[2]})</span></td>
+      <td class="num">${c?miles27(c.retiros):'—'} / ${miles27(o[1])}</td>
+      <td>${c?(c.cuentas>=o[0]&&c.retiros>=o[1]?'✅':c.cuentas<o[2]?'🔻':'⚠️'):''}</td></tr>`;
+  }).join('');
+
+  const semObj=state.objSem[lu]||['','',''];
+  const rv=state.revSem[lu];
+  const prevLu=sumaDias(lu,-7), prev=state.revSem[prevLu];
+  const minSem=btMinRango(lu,dom);
+  const refl=[0,1,2,3,4,5,6].map(i=>{ const d=sumaDias(lu,i), x=(state.diarios||{})[d]||{};
+    const partes=[['',x.reflexion],['Aprendí',x.refAprendi],['Agradezco',x.refAgradezco],['Haría distinto',x.refDistinto]].filter(p=>p[1]&&String(p[1]).trim());
+    return partes.length?`<div class="rf-d"><b>${DIAS[new Date(d+'T12:00:00').getDay()]} ${d.slice(8)}/${d.slice(5,7)}</b>${partes.map(p=>`<div>${p[0]?'<span>'+p[0]+':</span> ':''}${h27(p[1])}</div>`).join('')}</div>`:''; }).join('');
+
+  w.innerHTML=`
+  <div class="page-header"><div><div class="page-eyebrow">Escenario medio como mínimo</div><div class="page-title">Objetivos 2027</div></div></div>
+
+  <div class="m27-card">
+    <div class="m27-eyebrow">Año 2027</div>
+    <div class="m27-grid">
+      <div class="m27-kpi"><div class="l">Retiros del año</div><div class="v num">${miles27(retirosAnio)} $</div>${bar(retirosAnio,objRetirosAnio)}<div class="s">objetivo ${miles27(objRetirosAnio)} $</div></div>
+      <div class="m27-kpi"><div class="l">Cuentas</div><div class="v num">${ultimo?cl(ultimo).cuentas:'—'}</div>${bar(ultimo?+cl(ultimo).cuentas:0,28)}<div class="s">objetivo 28 en diciembre</div></div>
+      <div class="m27-kpi"><div class="l">Backtesting</div><div class="v num">${horasAnio.toFixed(0)} h</div>${bar(horasAnio,BT_ANIO_H)}<div class="s">objetivo ${BT_ANIO_H} h</div></div>
+      <div class="m27-kpi"><div class="l">WR medio</div><div class="v num">${wrMed==null?'—':wrMed.toFixed(1)+' %'}</div><div class="s">objetivo ≥ 45 %</div></div>
+    </div>
+    <div class="m27-note">Fallos de reglas por debajo del 10 % y 1 M$ fondeados en agosto, según el plan. Si un mes no llega, se aplaza la fecha; nunca se sube el riesgo.</div>
+  </div>
+
+  <div class="m27-card">
+    <div class="m27-eyebrow">Trimestres: retiros</div>
+    <div class="m27-tw"><table class="m27-table"><thead><tr><th></th><th>Real</th><th>Mínimo</th><th>Objetivo</th><th></th></tr></thead><tbody>${trims}</tbody></table></div>
+  </div>
+
+  <div class="m27-card">
+    <div class="m27-eyebrow">Meses</div>
+    <div class="m27-tw"><table class="m27-table"><thead><tr><th>Mes</th><th>Cuentas</th><th>Retiros $</th><th></th></tr></thead><tbody>${filasMes}</tbody></table></div>
+    <div class="m27-note">Los reales salen del cierre mensual (Trading).</div>
+  </div>
+
+  <div class="m27-card">
+    <div class="m27-eyebrow">Esta semana · del ${lu.slice(8)}/${lu.slice(5,7)}</div>
+    <div class="m27-sub">Backtesting: <b>${hmin(minSem)}</b> de 5 h</div>
+    ${bar(minSem,BT_SEM_MIN)}
+    <div class="m27-l" style="margin-top:12px">Tres objetivos de la semana</div>
+    ${[0,1,2].map(i=>`<input class="inp" data-mic="1" id="osm${i+1}" type="text" value="${h27(semObj[i]||'')}" placeholder="${i+1}. Concreto y medible" style="margin-bottom:6px">`).join('')}
+    <div class="bt-row"><button type="button" class="btn-primary" style="width:auto" onclick="objSemGuardar()">Guardar</button></div>
+  </div>
+
+  <div class="m27-card">
+    <div class="m27-eyebrow">Revisión semanal guiada · domingo 17:00</div>
+    <ol class="m27-steps">
+      <li>Abro el <a href="${h27(state.links.asr)}" target="_blank" rel="noopener">Registro ASR</a> y leo el informe de esta semana.</li>
+      <li>Miro cuántas horas de backtesting he hecho: <b>${hmin(minSem)}</b>.</li>
+      <li>Anoto lo que ha ido bien, lo que ajusto y <b>una</b> acción para la semana que viene.</li>
+    </ol>
+    <details class="bt-det" ${refl?'open':''}><summary>Mis reflexiones de la semana</summary>${refl||'<div class="m27-note">Esta semana no he escrito reflexiones.</div>'}</details>
+    ${prev&&prev.accion?`<div class="m27-note">La acción que me puse la semana pasada: <b>${h27(prev.accion)}</b></div>`:''}
+    <label class="m27-l">Qué ha ido bien<textarea class="diario-ta compact" id="rvBien">${h27(rv?rv.bien:'')}</textarea></label>
+    <label class="m27-l">Qué ajusto<textarea class="diario-ta compact" id="rvAjusto">${h27(rv?rv.ajusto:'')}</textarea></label>
+    <label class="m27-l">Una acción para la semana que viene<textarea class="diario-ta compact" id="rvAccion">${h27(rv?rv.accion:'')}</textarea></label>
+    <div class="bt-row"><button type="button" class="btn-primary" style="width:auto" onclick="revSemGuardar()">${rv?'Actualizar revisión':'Guardar revisión'}</button>${rv?'<span class="chip27 ok">hecha ✓</span>':''}</div>
+    <div class="m27-note">Revisión mensual: es el cierre mensual (Trading), con la nota y «qué cambio el mes que viene».</div>
+  </div>`;
+}
+
+/* ── Icono y nombre de la app ─────────────────────────────── */
+(function iconoApp(){
+  try {
+    const c=document.createElement('canvas'); c.width=c.height=180;
+    const x=c.getContext('2d');
+    x.fillStyle='#110f0c'; x.fillRect(0,0,180,180);
+    const g=x.createLinearGradient(0,0,180,180); g.addColorStop(0,'#f0c96a'); g.addColorStop(1,'#d6aa4a');
+    x.strokeStyle=g; x.lineWidth=6; x.strokeRect(14,14,152,152);
+    x.fillStyle=g; x.font='700 76px Georgia, serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText('ME',90,94);
+    const url=c.toDataURL('image/png');
+    const has=sel=>document.querySelector(sel);
+    if(!has('link[rel="apple-touch-icon"][data-gen]')){ const l=document.createElement('link'); l.rel='apple-touch-icon'; l.href=url; l.setAttribute('data-gen','1'); document.head.appendChild(l); }
+    if(!has('link[rel="icon"][data-gen]')){ const l=document.createElement('link'); l.rel='icon'; l.href=url; l.setAttribute('data-gen','1'); document.head.appendChild(l); }
+  } catch(e) {}
+})();
+
 </script>
 
 <script>
@@ -1822,6 +2402,8 @@ const ICONS={
   fondo:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
   patr:'<svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-6h6v6"/></svg>',
   ic:'<svg viewBox="0 0 24 24"><path d="M3 20l6-6 4 4 8-9M15 9h6v6"/></svg>',
+  retos:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l5-5"/></svg>',
+  trans:'<svg viewBox="0 0 24 24"><path d="M12 3l3 7 7 2-7 2-3 7-3-7-7-2 7-2z"/></svg>',
   plan:'<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>',
   ajustes:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>'
 };
@@ -1833,6 +2415,8 @@ const VIEWS=[
   ['fondo','Fondo de emergencia','Colchón de liquidez','Fondo de emergencia'],
   ['patr','Patrimonio','Activos y deudas','Patrimonio'],
   ['ic','Interés compuesto','Simulador','Interés compuesto'],
+  ['retos','Challenges','Gasto frente a retiros','Challenges y retiros'],
+  ['trans','Plan de transición','Sin fechas ni presión','Plan de transición'],
   ['plan','Plan de acción','Siguientes pasos','Plan de acción'],
   ['ajustes','Ajustes y copias','Tus datos','Ajustes y copias']
 ];
@@ -1895,8 +2479,9 @@ function sample(){
 }
 let S;
 function load(){try{const raw=localStorage.getItem(KEY);if(raw){S=Object.assign(defaults(),JSON.parse(raw));return}}catch(e){}S=sample()}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}markDirty('finanzas')}
 load();
+ensureFin();
 
 let view='panel',mes=thisMonth,movTab='todos',movQ='',icPreset=null;
 try{const v=localStorage.getItem(KEY+'.view');if(v&&VIEWS.some(x=>x[0]===v))view=v}catch(e){}
@@ -2055,7 +2640,7 @@ V.pres=()=>{
   <div class="grid g4"><div class="card kpi"><div class="lbl">Presupuesto total</div><div class="val">${eur(tot)}</div><div class="sub">Suma de límites</div></div><div class="card kpi"><div class="lbl">Gastado</div><div class="val down">${eur(gast)}</div><div class="sub">En categorías con límite</div></div><div class="card kpi"><div class="lbl">Disponible</div><div class="val ${disp>=0?'up':'down'}">${eur(disp)}</div><div class="sub">Margen que queda</div></div><div class="card kpi"><div class="lbl">Uso</div><div class="val ${uso>100?'down':uso>85?'gold':''}">${pct(uso)}</div><div class="sub">Del presupuesto de ${monthName(mes)}</div></div></div>
   <div class="card"><div class="eyebrow">Límites por categoría</div><h3>Plan de ${monthName(mes)}</h3>
   ${S.pres.map(p=>{const s=spentBy(p.nombre,mes),l=num(p.limite),r=l>0?s/l:0;return `<div class="budrow"><b>${esc(p.nombre)}</b><div class="bar"><i class="${r>1?'bad':r>.85?'':'ok'}" style="width:${Math.min(100,r*100)}%"></i></div><span class="s num">${eur(s)} ${l>0?'de '+eur(l):'gastado'}</span><div class="inwrap"><input class="inp num" type="number" min="0" value="${l}" data-lim="${p.id}" aria-label="Límite ${esc(p.nombre)}"><span>€</span></div><button class="x" data-del-cat="${p.id}" aria-label="Quitar">×</button></div>`}).join('')}
-  </div>${footer()}`;
+  </div>${fijosCard()}${footer()}`;
 };
 
 V.fondo=()=>{
@@ -2217,8 +2802,210 @@ document.addEventListener('change',e=>{
   if(t.id==='finImpFile'&&t.files[0]){const r=new FileReader();r.onload=()=>importData(r.result);r.readAsText(t.files[0])}
 });
 
+/* ---------- Finanzas 2027: challenges, gastos fijos, plan de transición ---------- */
+function ensureFin(){
+  if(!S.fijos)S.fijos=[];
+  if(!S.trans)S.trans={colchon:40000,gastoMensual:3300,sinDisparadores:false,fallos:''};
+  if(!S.pres.some(p=>p.nombre==='Challenges'))S.pres.push({id:uid(),nombre:'Challenges',limite:250});
+}
+const chGasto=m=>spentBy('Challenges',m);
+const chPayout=m=>ofMonth(m).filter(x=>x.tipo==='ingreso'&&x.categoria==='Payout').reduce((a,x)=>a+num(x.importe),0);
+
+V.retos=()=>{
+  ensureFin();
+  const p=S.pres.find(x=>x.nombre==='Challenges');const presu=num(p&&p.limite);
+  const c=chGasto(mes),py=chPayout(mes),neto=py-c,uso=presu>0?c/presu:0;
+  const meses=[];for(let k=5;k>=0;k--)meses.push(addMonths(mes,-k));
+  const mx=Math.max(1,...meses.map(m=>Math.max(chGasto(m),chPayout(m))));
+  let cY=0,pY=0;for(let k=1;k<=12;k++){const m=mes.slice(0,4)+'-'+pad(k);if(m<=mes){cY+=chGasto(m);pY+=chPayout(m)}}
+  const previo=addMonths(mes,-1);
+  const dosMeses=chGasto(mes)>chPayout(mes)&&chGasto(previo)>chPayout(previo)&&(chGasto(mes)>0||chPayout(mes)>0);
+  return `<div class="lead"><div><h2>Challenges frente a retiros</h2><p>Lo que gasto en probar cuentas frente a lo que cobro. Lo que cuenta es el neto.</p></div><button class="btn pri" data-act="addReto">+ Challenge</button></div>
+  <div class="grid g4">
+    <div class="card kpi"><div class="lbl">Gasto en challenges</div><div class="val down">${eur(c)}</div><div class="sub">${presu>0?pct(uso*100)+' del presupuesto de '+eur0(presu):'Sin presupuesto fijado'}</div></div>
+    <div class="card kpi"><div class="lbl">Retiros (payouts)</div><div class="val up">${eur(py)}</div><div class="sub">${monthName(mes)}</div></div>
+    <div class="card kpi"><div class="lbl">Neto del mes</div><div class="val ${neto>=0?'up':'down'}">${eur(neto)}</div><div class="sub">Retiros menos challenges</div></div>
+    <div class="card kpi"><div class="lbl">Neto del año</div><div class="val ${pY-cY>=0?'up':'down'}">${eur(pY-cY)}</div><div class="sub">${eur0(pY)} cobrado · ${eur0(cY)} gastado</div></div>
+  </div>
+  <div class="card"><div class="eyebrow">Últimos 6 meses</div><h3>Gasto y retiros</h3>
+    ${meses.map(m=>`<div class="rbar"><span class="mm">${shortMonth(m)}</span><div class="rtr"><i class="g" style="width:${chGasto(m)/mx*100}%"></i><i class="p" style="width:${chPayout(m)/mx*100}%"></i></div><span class="num rv">${eur0(chPayout(m)-chGasto(m))}</span></div>`).join('')}
+    <div class="sub" style="margin-top:8px;color:var(--dim);font-size:12px"><span style="color:var(--down)">▬</span> gasto en challenges · <span style="color:var(--up)">▬</span> retiros · a la derecha, el neto</div>
+  </div>
+  <div class="card"><div class="eyebrow">Regla de control</div><h3>Presupuesto de challenges</h3>
+    <p style="color:var(--muted)">250 al mes en el primer trimestre. Desde abril sube a 450 (medio) solo si el WR es ≥ 45 %, hay 25 trades válidos en los dos últimos meses, los fallos de reglas están por debajo del 10 % y los retiros superan el gasto. El límite se cambia en <button class="btn sm ghost" data-go="pres">Presupuesto</button>.</p>
+    ${dosMeses?`<p style="margin-top:8px"><span class="tag warn">Gasto mayor que retiros dos meses seguidos: es un disparador del plan</span></p>`:''}
+    <p style="margin-top:8px;color:var(--dim);font-size:12px">Anota todo en la misma moneda: el plan está en dólares y esta pantalla muestra euros.</p>
+  </div>${footer()}`;
+};
+
+V.trans=()=>{
+  ensureFin();const T=S.trans;
+  const acum=num(S.fondo.acumulado),objC=num(T.colchon)||40000,pc=Math.min(1,acum/objC);
+  const gm=num(T.gastoMensual)||3300;
+  const mm=[];for(let k=6;k>=1;k--){const m=addMonths(thisMonth,-k);const neto=chPayout(m)-chGasto(m);mm.push({m,neto,ok:neto>=1.5*gm})}
+  let racha=0;for(let i=mm.length-1;i>=0&&mm[i].ok;i--)racha++;
+  const cierres=(window.__miCierres?window.__miCierres():{});
+  const ult=Object.keys(cierres).sort().slice(-3);
+  const cuentasOk=ult.length===3&&ult.every(m=>{const o=OBJ27[m];return o&&num(cierres[m].cuentas)>=o[2]});
+  const wrOk=ult.length===3&&ult.every(m=>cierres[m].wr!==''&&cierres[m].wr!=null&&num(cierres[m].wr)>=45)&&T.fallos!==''&&num(T.fallos)<10;
+  const cond=[
+    {t:'Colchón completo',d:`${eur0(acum)} de ${eur0(objC)}, separado de las cuentas y de los challenges.`,ok:pc>=1,extra:`<div class="bar"><i class="ok" style="width:${pc*100}%"></i></div>`},
+    {t:'Retiros netos sostenidos',d:`Retiros menos challenges de al menos 1,5 veces mis gastos mensuales (${eur0(gm*1.5)}) durante 6 meses seguidos. Ahora: ${racha} de 6.`,ok:racha>=6,extra:`<div class="dots">${mm.map(x=>`<span class="dot ${x.ok?'on':''}" title="${monthName(x.m)}: ${eur0(x.neto)}"></span>`).join('')}</div>`},
+    {t:'Cuentas sobre el mínimo, sin disparadores',d:ult.length<3?'Hacen falta tres cierres mensuales para comprobarlo.':'Cuentas por encima del mínimo en los últimos tres cierres.',ok:cuentasOk&&!!T.sinDisparadores,extra:`<label class="chk"><input type="checkbox" data-trans="sinDisparadores" ${T.sinDisparadores?'checked':''}> Ningún disparador activo en los últimos 3 meses</label>`},
+    {t:'WR y fallos de reglas',d:ult.length<3?'WR ≥ 45 % y fallos por debajo del 10 % en los últimos tres meses.':'WR de los últimos tres cierres y fallos de reglas.',ok:wrOk,extra:`<label class="chk">Fallos de reglas, últimos 3 meses (%) <input class="inp num" style="width:80px" type="number" min="0" max="100" data-trans="fallos" value="${esc(T.fallos)}"></label>`}
+  ];
+  return `<div class="hero"><div><div class="eyebrow">Sin fecha y sin presión</div><h2>Dejar el empleo es una consecuencia, no un plazo</h2><p>Aquí solo veo dónde estoy. Si una condición no se cumple, la fecha se mueve; el riesgo no se sube y no se aceleran los challenges para llegar antes. El horizonte de referencia son 18 meses.</p></div></div>
+  <div class="grid g2">${cond.map((c,i)=>`<div class="card"><div class="head"><div><div class="eyebrow">Condición ${i+1}</div><h3>${c.t}</h3></div><span class="tag ${c.ok?'ok':''}">${c.ok?'Cumplida':'En camino'}</span></div><p style="color:var(--muted)">${c.d}</p>${c.extra}</div>`).join('')}</div>
+  <div class="card"><div class="eyebrow">Mis datos</div><h3>Para calcular</h3>
+    <div class="form"><div class="two"><div class="field"><label for="trCol">Colchón objetivo</label><div class="inwrap"><input class="inp num" id="trCol" type="number" min="0" data-trans="colchon" value="${num(T.colchon)}"><span>€</span></div></div>
+    <div class="field"><label for="trGm">Gastos mensuales reales</label><div class="inwrap"><input class="inp num" id="trGm" type="number" min="0" data-trans="gastoMensual" value="${num(T.gastoMensual)}"><span>€</span></div></div></div></div>
+    <p style="margin-top:10px;color:var(--dim);font-size:12.5px">El colchón se toma del apartado Fondo (acumulado). La mitad de cada retiro va al colchón mientras se cumpla el escenario medio. Si los cobros todavía no están anotados, esta pantalla simplemente mostrará «En camino».</p>
+  </div>${footer()}`;
+};
+
+const fijosCard=()=>{
+  ensureFin();
+  const aplicado=f=>S.movs.some(x=>x.fijoId===f.id&&x.fecha.startsWith(mes));
+  return `<div class="card" style="margin-top:14px"><div class="head"><div><div class="eyebrow">Gastos fijos</div><h3>Recurrentes cada mes</h3></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" data-act="addFijo">+ Fijo</button><button class="btn sm" data-act="applyFijos">Añadir a ${monthName(mes)}</button></div></div>
+  ${S.fijos.length?`<div class="list">${S.fijos.map(f=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid var(--line)"><b style="flex:1;min-width:0">${esc(f.nombre)}</b><span class="tag">${esc(f.categoria)} · día ${f.dia}</span><span class="num">${eur(num(f.importe))}</span>${aplicado(f)?'<span class="tag ok">En el mes</span>':''}<button class="x" data-del-fijo="${f.id}" aria-label="Borrar">×</button></div>`).join('')}</div>`:`<div class="empty">Sin gastos fijos. Añade el alquiler, la plataforma o las suscripciones una vez y los metes cada mes con un botón.</div>`}</div>`;
+};
+
+function addReto(){
+  const d=mes===thisMonth?today.toISOString().slice(0,10):mes+'-01';
+  openDlg('Nuevo challenge',`<div class="form"><div class="field"><label for="rF">Fecha</label><input class="inp" type="date" name="fecha" id="rF" value="${d}" required></div>
+  <div class="field"><label for="rC">Concepto</label><input class="inp" name="concepto" id="rC" required placeholder="p. ej. Challenge 50K"></div>
+  <div class="field"><label for="rI">Importe</label><div class="inwrap"><input class="inp num" type="number" step="0.01" min="0.01" name="importe" id="rI" required><span>€</span></div></div></div>`,'Guardar',fd=>{
+    const imp=num(fd.get('importe'));if(imp<=0)return false;
+    S.movs.push({id:uid(),tipo:'gasto',fecha:fd.get('fecha'),concepto:String(fd.get('concepto')).trim(),categoria:'Challenges',importe:imp});
+    const m=String(fd.get('fecha')).slice(0,7);if(m!==mes)mes=m;commit('Challenge anotado');});
+}
+function addFijo(){
+  openDlg('Nuevo gasto fijo',`<div class="form"><div class="field"><label for="fN">Nombre</label><input class="inp" name="nombre" id="fN" required placeholder="p. ej. Alquiler"></div>
+  <div class="two"><div class="field"><label for="fC">Categoría</label><select class="inp" name="categoria" id="fC">${S.pres.map(p=>`<option>${esc(p.nombre)}</option>`).join('')}</select></div>
+  <div class="field"><label for="fD">Día del mes</label><input class="inp num" type="number" min="1" max="28" name="dia" id="fD" value="1" required></div></div>
+  <div class="field"><label for="fI">Importe</label><div class="inwrap"><input class="inp num" type="number" step="0.01" min="0.01" name="importe" id="fI" required><span>€</span></div></div></div>`,'Guardar',fd=>{
+    const imp=num(fd.get('importe'));if(imp<=0)return false;
+    S.fijos.push({id:uid(),nombre:String(fd.get('nombre')).trim(),categoria:fd.get('categoria'),dia:Math.max(1,Math.min(28,Math.round(num(fd.get('dia'))||1))),importe:imp});commit('Gasto fijo guardado');});
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act="addReto"],[data-act="addFijo"],[data-act="applyFijos"],[data-del-fijo]');if(!t)return;
+  if(t.dataset.act==='addReto')addReto();
+  else if(t.dataset.act==='addFijo')addFijo();
+  else if(t.dataset.act==='applyFijos'){ensureFin();let n=0;S.fijos.forEach(f=>{if(!S.movs.some(x=>x.fijoId===f.id&&x.fecha.startsWith(mes))){S.movs.push({id:uid(),tipo:'gasto',fecha:mes+'-'+pad(f.dia),concepto:f.nombre,categoria:f.categoria,importe:num(f.importe),fijoId:f.id});n++}});commit(n?n+' gastos fijos añadidos':'Ya estaban todos en el mes')}
+  else if(t.dataset.delFijo){S.fijos=S.fijos.filter(x=>x.id!==t.dataset.delFijo);commit()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;if(!t.dataset||t.dataset.trans==null)return;ensureFin();
+  const k=t.dataset.trans;
+  if(t.type==='checkbox')S.trans[k]=t.checked;else S.trans[k]=k==='fallos'&&t.value===''?'':num(t.value);
+  commit();
+});
+window.__miCierres=()=>(typeof state!=='undefined'&&state.cierres)||{};
+
+/* ---------- nube: Google Sheets (mismo motor que Mi Día) ---------- */
+let finQueued=false;
+function finBusy(){return isTyping(document.getElementById('scrFinanzas'))||dlg.open}
+registerCloudDoc('finanzas',{
+  get:()=>S,
+  set:d=>{S=Object.assign(defaults(),d);ensureFin();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(finBusy())finQueued=true;else render()},
+  hasRealData:()=>!S.ajustes.ejemplo,
+  // si en la hoja solo hay datos de ejemplo y aquí tienes los tuyos, mandan los tuyos
+  preferLocal:srv=>!!(srv&&srv.ajustes&&srv.ajustes.ejemplo&&!S.ajustes.ejemplo)
+});
+window.finFlushRemote=()=>{if(finQueued&&!finBusy()){finQueued=false;render()}};
+dlg.addEventListener('close',()=>setTimeout(window.finFlushRemote,50));
+
 render();
 window.finGo = go;
+})();
+</script>
+
+
+<script>
+// ── DICTADO POR VOZ ─────────────────────────────────────────
+// Al entrar en cualquier campo de texto aparece «Dictar»: hablas y el texto se escribe en ese campo.
+(function(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return; // el navegador no lo permite (p. ej. Firefox): no se muestra
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.id = 'micBtn'; btn.hidden = true;
+  btn.setAttribute('aria-label','Dictar por voz en el campo activo');
+  btn.innerHTML = '<span class="mic-dot"></span><span class="mic-txt">🎤 Dictar</span>';
+  document.body.appendChild(btn);
+  const txt = btn.querySelector('.mic-txt');
+  let target = null, rec = null, on = false, base = '', sep = '';
+
+  const isText = el => !!el && !el.readOnly && !el.disabled &&
+    (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && (el.type === 'text' || el.type === 'search')));
+  function place(){
+    const vv = window.visualViewport, h = vv ? vv.height + vv.offsetTop : window.innerHeight;
+    const bottomGap = window.innerHeight - h;
+    btn.style.bottom = 'calc(' + (Math.max(0,bottomGap) + 18 + (window.matchMedia('(max-width:720px)').matches && bottomGap<80 ? 64 : 0)) + 'px + env(safe-area-inset-bottom,0px))';
+  }
+  function show(el){
+    target = el;
+    const host = el.closest('dialog') || document.body; // dentro de un diálogo modal tiene que vivir en él
+    if (btn.parentNode !== host) host.appendChild(btn);
+    place(); btn.hidden = false;
+  }
+  function markMic(){ document.querySelectorAll('.mic-in').forEach(x=>x.classList.toggle('on', on && x.__el===target)); }
+  function label(t){ txt.textContent = t; }
+  function stop(){ if (rec) try { rec.stop(); } catch(e) {} }
+  function finish(){
+    on = false; btn.classList.remove('on'); label('🎤 Dictar'); markMic();
+    if (target) target.dispatchEvent(new Event('change', {bubbles:true}));
+    if (!isText(document.activeElement)) btn.hidden = true;
+  }
+  function start(){
+    if (!target) return;
+    rec = new SR(); rec.lang = 'es-ES'; rec.continuous = true; rec.interimResults = true;
+    base = target.value; sep = base && !/\s$/.test(base) ? ' ' : '';
+    rec.onresult = e => {
+      let fin = '', tmp = '';
+      for (let i = 0; i < e.results.length; i++) {
+        const r = e.results[i][0].transcript;
+        if (e.results[i].isFinal) fin += r; else tmp += r;
+      }
+      let added = (fin + tmp).trim();
+      if (!base.trim() && added) added = added[0].toUpperCase() + added.slice(1);
+      target.value = base + sep + added;
+      target.dispatchEvent(new Event('input', {bubbles:true}));
+      label(tmp ? '● ' + tmp.trim() : '● Escuchando… toca para parar');
+    };
+    rec.onerror = e => {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed')
+        (window.showToast||alert)('Permite el micrófono para esta web en el navegador');
+      else if (e.error === 'no-speech') (window.showToast||function(){})('No te he oído. Toca «Dictar» y habla');
+    };
+    rec.onend = finish;
+    try { rec.start(); on = true; btn.classList.add('on'); label('● Escuchando… toca para parar'); markMic(); }
+    catch(e) { finish(); }
+  }
+  // que tocar el botón no quite el foco del campo (ni cierre el teclado del móvil)
+  btn.addEventListener('pointerdown', e => e.preventDefault());
+  btn.addEventListener('mousedown', e => e.preventDefault());
+  btn.addEventListener('click', () => { on ? stop() : start(); });
+  document.addEventListener('focusin', e => { if (isText(e.target)) { if (on && e.target !== target) stop(); show(e.target); } });
+  document.addEventListener('focusout', () => setTimeout(() => {
+    if (!on && !isText(document.activeElement)) btn.hidden = true;
+  }, 200));
+  function micIn(el){
+    if (el.dataset.micDone) return; el.dataset.micDone = '1';
+    const w = document.createElement('div'); w.className = 'mic-wrap';
+    el.parentNode.insertBefore(w, el); w.appendChild(el);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'mic-in'; b.textContent = '🎤';
+    b.title = 'Dictar por voz'; b.setAttribute('aria-label','Dictar por voz'); b.__el = el;
+    b.addEventListener('pointerdown', e => e.preventDefault()); b.addEventListener('mousedown', e => e.preventDefault());
+    b.addEventListener('click', () => {
+      if (on && target === el) { stop(); return; }
+      const was = on; if (on) stop();
+      target = el; el.focus(); setTimeout(start, was ? 350 : 0);
+    });
+    w.appendChild(b);
+  }
+  function scanMic(){ document.querySelectorAll('textarea,input[data-mic]').forEach(el => { if (isText(el) && !el.closest('#scrFinanzas') && !el.closest('dialog')) micIn(el); }); }
+  scanMic(); new MutationObserver(scanMic).observe(document.body, {childList:true, subtree:true});
+  if (window.visualViewport) { visualViewport.addEventListener('resize', place); visualViewport.addEventListener('scroll', place); }
 })();
 </script>
 
